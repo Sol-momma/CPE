@@ -6,8 +6,8 @@ https://yzujudge.com/problems の全問題と、このリポジトリにある�
 **確率の出どころ**: https://ahch-to.sol-momma.com/#/analysis と同じ計算（2026-12-08 の回に向けた、49題それぞれの出題確率。過去64回の公式記録 https://cpe.mcu.edu.tw/history.php から算出）。過去の出題回数・最後に出た日も同じ分析の記録による。
 
 - 全 314 問（easy 82 / medium 104 / hard 128）。問題一覧は公開API（ログイン不要）から取得（2026-12-08、台湾時間）
-- 答えあり 186 問 = 既存 70 問（UVa番号で照合）+ 追加 116 問（easy 38 / medium 78 / hard 0）
-- 答えなし 128 問（easy 1 / medium 0 / hard 127）
+- 答えあり 309 問 = 既存 70 問（UVa番号で照合）+ 追加 239 問（easy 38 / medium 78 / hard 123）
+- 答えなし 5 問（easy 1 / medium 0 / hard 4）
 - 追加分の確認: `g++ -O2 -std=c++17` でコンパイルし、YZU Judge の問題ページにあるサンプル入出力と一致（結果と注は [verify.txt](verify.txt)）。サンプルは各問題1件だけなので、本番の判定を通る保証ではありません。
 - 既存の照合: YZU Judge の `uva_id` が、`answers/CPE49-xx.cpp` / `CPE26-xxx.cpp` のUVa番号と同じなら「既存」。
 
@@ -69,8 +69,8 @@ https://yzujudge.com/problems の全問題と、このリポジトリにある�
 
 | 順位 | 出題確率 | YZU番号 | UVa | 難易度 | タイトル | 過去の出題 | 答え | 解き方（追加分） |
 |---|---|---|---|---|---|---|---|---|
-| — | —（49問の外） | 145 | 437 | hard | [The Tower of Babylon](https://yzujudge.com/problems/145) | 3回（最後 2022-10-18） | 答えなし |  |
-| — | —（49問の外） | 38 | 10125 | hard | [Sumsets](https://yzujudge.com/problems/38) | 2回（最後 2026-10-06） | 答えなし |  |
+| — | —（49問の外） | 145 | 437 | hard | [The Tower of Babylon](https://yzujudge.com/problems/145) | 3回（最後 2022-10-18） | [追加](../answers/YZU-0145.cpp) | 各箱を3通りの向き（どの辺を高さにするか）に分け、底面を (短い辺, 長い辺) にそろえる。底面の面積で並べ、下の箱より両辺とも小さい箱だけ上に乗せられるとして、最も高い塔を DP で求める。 |
+| — | —（49問の外） | 38 | 10125 | hard | [Sumsets](https://yzujudge.com/problems/38) | 2回（最後 2026-10-06） | [追加](../answers/YZU-0038.cpp) | 2つの和 a+b をすべて作り、和ごとに (i, j) の組を覚える。d を大きい順、c をすべて試し、d-c と等しい和の組で4つの位置がすべて違うものがあれば、その d が答え。 |
 | — | —（49問の外） | 41 | 11639 | medium | [Guard the Land](https://yzujudge.com/problems/41) | 2回（最後 2026-05-26） | [追加](../answers/YZU-0041.cpp) | 100×100 のマス目ごとに、何人の警備員に見られているかを数える。2人=強く、1人=弱く、0人=無警備。 |
 | — | —（49問の外） | 48 | 10591 | easy | [Happy Number](https://yzujudge.com/problems/48) | 2回（最後 2026-03-24） | [追加](../answers/YZU-0048.cpp) | 各桁の2乗の和を繰り返し、1になれば Happy。同じ数が再び出たらループなので Unhappy（出た数を set で覚える）。 |
 | — | —（49問の外） | 49 | 10010 | medium | [Where's Waldorf?](https://yzujudge.com/problems/49) | 2回（最後 2026-03-24） | [既存](../answers/CPE26-072.cpp) |  |
@@ -78,261 +78,261 @@ https://yzujudge.com/problems の全問題と、このリポジトリにある�
 | — | —（49問の外） | 29 | 706 | medium | [LC-Display](https://yzujudge.com/problems/29) | 2回（最後 2025-12-09） | [既存](../answers/CPE26-073.cpp) |  |
 | — | —（49問の外） | 77 | 382 | easy | [Perfection](https://yzujudge.com/problems/77) | 2回（最後 2024-12-10） | [追加](../answers/YZU-0077.cpp) | 約数のうち自分以外の和を求め、自分と比べて PERFECT / ABUNDANT / DEFICIENT。数は5桁右寄せ＋スペース2つ。 |
 | — | —（49問の外） | 99 | 11233 | medium | [Deli Deli](https://yzujudge.com/problems/99) | 2回（最後 2024-04-23） | [追加](../answers/YZU-0099.cpp) | 不規則な語は map で置き換える。それ以外は、子音+y なら y を ies に、o/s/ch/sh/x で終われば es を、そうでなければ s を足す。 |
-| — | —（49問の外） | 110 | 10721 | hard | [Bar Codes](https://yzujudge.com/problems/110) | 2回（最後 2023-12-12） | 答えなし |  |
-| — | —（49問の外） | 131 | 11624 | hard | [Fire!](https://yzujudge.com/problems/131) | 2回（最後 2023-03-21） | 答えなし |  |
-| — | —（49問の外） | 152 | 1101 | hard | [To Add or to Multiply](https://yzujudge.com/problems/152) | 2回（最後 2022-05-24） | 答えなし |  |
+| — | —（49問の外） | 110 | 10721 | hard | [Bar Codes](https://yzujudge.com/problems/110) | 2回（最後 2023-12-12） | [追加](../answers/YZU-0110.cpp) | dp[k][n] = k 本の棒で幅 n を作る数。最後の棒の幅 w（1〜m）を決めると dp[k-1][n-w] から来る。long long。 |
+| — | —（49問の外） | 131 | 11624 | hard | [Fire!](https://yzujudge.com/problems/131) | 2回（最後 2023-03-21） | [追加](../answers/YZU-0131.cpp) | まず火が各マスに届く時刻を、すべての火から同時に幅優先探索で求める。次に Joe の幅優先探索で、火より早く着けるマスだけ進む。端のマスに着いたら、その時刻+1 で外に出られる。 |
+| — | —（49問の外） | 152 | 1101 | hard | [To Add or to Multiply](https://yzujudge.com/problems/152) | 2回（最後 2022-05-24） | [追加](../answers/YZU-0152.cpp) | 掛け算の回数 k を決めると、出力 = m^k·x + a·S（S = Σ c_i·m^(k−i)、c_i は i 回目の掛け算の前の足し算の回数）。全入力で範囲に入る S の区間 [lo, hi] を求め、上の位から貪欲に c_i を決める（割り切れればそこで終わり、1つ多く取って区間に入るならそこで終わり）。k ごとの命令列を「同じ文字の連続」で表して、短さ→辞書順（A が先）で比べる。m=1 なら掛け算は意味がないので k=0 だけ。 |
 | — | —（49問の外） | 253 | 10633 | medium | [Rare Easy Problem](https://yzujudge.com/problems/253) | 2回（最後 2018-03-27） | [追加](../answers/YZU-0253.cpp) | N = 10M + d（d は最後の桁）なので N - M = 9M + d。d = 0〜9 のうち (X - d) が9で割り切れ、M = (X-d)/9 が1以上のものを探し、N = 10M + d を昇順に出す。 |
-| — | —（49問の外） | 256 | 10664 | hard | [Luggage](https://yzujudge.com/problems/256) | 2回（最後 2018-03-27） | 答えなし |  |
+| — | —（49問の外） | 256 | 10664 | hard | [Luggage](https://yzujudge.com/problems/256) | 2回（最後 2018-03-27） | [追加](../answers/YZU-0256.cpp) | 合計が偶数で、ちょうど半分の重さを部分和 DP（その重さを作れるか）で作れるなら YES。1行に何個あるかは決まっていないので、行ごとに読む。 |
 | — | —（49問の外） | 303 | 406 | medium | [Prime Cuts](https://yzujudge.com/problems/303) | 2回（最後 2016-03-22） | [追加](../answers/YZU-0303.cpp) | 1と素数のリストを作り、長さ L が偶数なら 2C 個、奇数なら 2C-1 個を真ん中から取る（多すぎれば全部）。各行の最後に空行。 |
 | — | —（49問の外） | 332 | 494 | medium | [Kindergarten Counting Game](https://yzujudge.com/problems/332) | 2回（最後 2014-12-23） | [追加](../answers/YZU-0332.cpp) | 英字の連続の始まりを数える（直前が英字でない英字の数）。 |
 | — | —（49問の外） | 34 | 10696 | easy | [f91](https://yzujudge.com/problems/34) | 1回（最後 2026-10-06） | [追加](../answers/YZU-0034.cpp) | N<=100 のときは f91(N)=91、N>=101 なら N-10（再帰を実際に回さず、この結果を使う）。入力が多いので高速入出力。 |
 | — | —（49問の外） | 36 | 10935 | medium | [Throwing cards away I](https://yzujudge.com/problems/36) | 1回（最後 2026-10-06） | [既存](../answers/CPE26-141.cpp) |  |
-| — | —（49問の外） | 37 | 10665 | hard | [Diatribe against Pigeonholes](https://yzujudge.com/problems/37) | 1回（最後 2026-10-06） | 答えなし |  |
-| — | —（49問の外） | 39 | 10436 | hard | [Cheapest Way](https://yzujudge.com/problems/39) | 1回（最後 2026-10-06） | 答えなし |  |
-| — | —（49問の外） | 40 | 10154 | hard | [Weights and Measures](https://yzujudge.com/problems/40) | 1回（最後 2026-10-06） | 答えなし |  |
+| — | —（49問の外） | 37 | 10665 | hard | [Diatribe against Pigeonholes](https://yzujudge.com/problems/37) | 1回（最後 2026-10-06） | [追加](../answers/YZU-0037.cpp) | 外側の穴の組 (1,N), (2,N-1), … から順に埋める。各組に入る荷物の数は、数を大きい順に並べた2つずつ。左の穴には、その2つの数のどちらかを持つ人のうち名前が一番早い人、右の穴には残りの数を持つ人のうち名前が一番遅い人を入れる（左を辞書順で小さくし、小さい名前を後の左の穴のために残す）。N が奇数なら最後の1人が真ん中。 |
+| — | —（49問の外） | 39 | 10436 | hard | [Cheapest Way](https://yzujudge.com/problems/39) | 1回（最後 2026-10-06） | [追加](../answers/YZU-0039.cpp) | 道の費用は「2×距離 + 行き先の駅の料金」、出発駅の料金は最初に足す。全点対の最短路（Floyd）を経路つきで求め、費用×1.1÷座席数を小数2桁で出す。地図の間に空行。 |
+| — | —（49問の外） | 40 | 10154 | hard | [Weights and Measures](https://yzujudge.com/problems/40) | 1回（最後 2026-10-06） | [追加](../answers/YZU-0040.cpp) | 力（強さ）の小さい順に並べ、dp[k] = k 匹積んだときの最小の合計重さ を更新する。上に積む亀ほど力が小さい順になるので、新しい亀を一番下に入れられるのは dp[k-1] + 重さ <= 力 のとき。 |
 | — | —（49問の外） | 43 | 11956 | medium | [Brainfuck](https://yzujudge.com/problems/43) | 1回（最後 2026-05-26） | [追加](../answers/YZU-0043.cpp) | 100バイトの円形メモリを用意し、命令を1文字ずつ実行する（> < は位置を循環、+ - は unsigned char のオーバーフローで0〜255を循環、. は何もしない）。最後に16進2桁で出す。 |
-| — | —（49問の外） | 44 | 665 | hard | [False coin](https://yzujudge.com/problems/44) | 1回（最後 2026-05-26） | 答えなし |  |
-| — | —（49問の外） | 45 | 1062 | hard | [Containers](https://yzujudge.com/problems/45) | 1回（最後 2026-05-26） | 答えなし |  |
-| — | —（49問の外） | 46 | 297 | hard | [Quadtrees](https://yzujudge.com/problems/46) | 1回（最後 2026-05-26） | 答えなし |  |
-| — | —（49問の外） | 47 | 11481 | hard | [Arrange the Numbers](https://yzujudge.com/problems/47) | 1回（最後 2026-05-26） | 答えなし |  |
+| — | —（49問の外） | 44 | 665 | hard | [False coin](https://yzujudge.com/problems/44) | 1回（最後 2026-05-26） | [追加](../answers/YZU-0044.cpp) | 各硬貨について「軽い偽物」「重い偽物」の2つの仮定を立て、すべての計量結果と矛盾しないか調べる。矛盾しない仮定がある硬貨がちょうど1枚ならその番号、そうでなければ0。データセットの間に空行。 |
+| — | —（49問の外） | 45 | 1062 | hard | [Containers](https://yzujudge.com/problems/45) | 1回（最後 2026-05-26） | [追加](../answers/YZU-0045.cpp) | 貪欲法。来たコンテナを、上の文字が自分以上の山のうち一番左に置き、なければ新しい山を作る。山の数が答え（＝文字が真に増える部分列の最長の長さと同じ）。 |
+| — | —（49問の外） | 46 | 297 | hard | [Quadtrees](https://yzujudge.com/problems/46) | 1回（最後 2026-05-26） | [追加](../answers/YZU-0046.cpp) | 32×32 の表を用意し、木を前から読みながら、f の区画を黒く塗る（p なら4つに分けて再帰）。2つの木を同じ表に塗り、黒いマスを数える。 |
+| — | —（49問の外） | 47 | 11481 | hard | [Arrange the Numbers](https://yzujudge.com/problems/47) | 1回（最後 2026-05-26） | [追加](../answers/YZU-0047.cpp) | 最初の M 個から元の位置に残る K 個を選ぶ C(M,K)。残りの M-K 個は元の位置に来てはいけないので、包除原理で Σ(-1)^i C(M-K,i)(N-K-i)!。階乗と組み合わせは mod 1000000007 で前もって計算。 |
 | — | —（49問の外） | 51 | 10365 | medium | [Blocks](https://yzujudge.com/problems/51) | 1回（最後 2026-03-24） | [既存](../answers/CPE26-092.cpp) |  |
-| — | —（49問の外） | 53 | 11526 | hard | [H(n)](https://yzujudge.com/problems/53) | 1回（最後 2026-03-24） | 答えなし |  |
+| — | —（49問の外） | 53 | 11526 | hard | [H(n)](https://yzujudge.com/problems/53) | 1回（最後 2026-03-24） | [追加](../answers/YZU-0053.cpp) | n/i の値は約 2√n 種類しかない。同じ値 q = n/i が続く区間 [i, n/q] をまとめて q×(区間の長さ) を足す。n<=0 なら 0。 |
 | — | —（49問の外） | 27 | 10079 | easy | [Pizza Cutting](https://yzujudge.com/problems/27) | 1回（最後 2025-12-09） | [追加](../answers/YZU-0027.cpp) | 直線N本で作れる最大の区画数は 1 + N(N+1)/2。N=210000000 で32bitを超えるので long long。負の数で終了。 |
 | — | —（49問の外） | 30 | 1203 | medium | [Argus](https://yzujudge.com/problems/30) | 1回（最後 2025-12-09） | [追加](../answers/YZU-0030.cpp) | 各クエリを (次に報告する時刻, 番号) として優先度付きキューに入れる。小さい順に取り出し、周期 P を足して戻す。同時刻は番号が小さい方が先（pair の比較でそうなる）。 |
 | — | —（49問の外） | 31 | 10405 | medium | [Longest Common Subsequence](https://yzujudge.com/problems/31) | 1回（最後 2025-12-09） | [追加](../answers/YZU-0031.cpp) | 動的計画法（DP）。dp[i][j] = a の先頭i文字と b の先頭j文字の LCS の長さ。文字が同じなら左上+1、違えば上と左の大きい方。行ごとに getline で読む。 |
-| — | —（49問の外） | 32 | 11806 | hard | [Cheerleaders](https://yzujudge.com/problems/32) | 1回（最後 2025-12-09） | 答えなし |  |
-| — | —（49問の外） | 33 | 1660 | hard | [Cable TV Network](https://yzujudge.com/problems/33) | 1回（最後 2025-12-09） | 答えなし |  |
+| — | —（49問の外） | 32 | 11806 | hard | [Cheerleaders](https://yzujudge.com/problems/32) | 1回（最後 2025-12-09） | [追加](../answers/YZU-0032.cpp) | 包除原理。4つの辺それぞれ「その辺に誰もいない」場合を考え、16通りの組み合わせで、使えるマスの数 r×c から K 個選ぶ C(r×c, K) を符号つきで足す。組み合わせ数はパスカルの三角形で mod 1000007。 |
+| — | —（49問の外） | 33 | 1660 | hard | [Cable TV Network](https://yzujudge.com/problems/33) | 1回（最後 2025-12-09） | [追加](../answers/YZU-0033.cpp) | 点の連結度（何個の点を消すとつながりが切れるか）を最大流で求める。各点を「入口→出口（容量1）」に分け、辺は容量無限。隣り合っていない2点 s, t の組すべてで最小の切断を求め、その最小が答え。どの組も隣り合っていれば n。 |
 | — | —（49問の外） | 56 | 483 | easy | [Word Scramble](https://yzujudge.com/problems/56) | 1回（最後 2025-09-30） | [追加](../answers/YZU-0056.cpp) | 1行ずつ読み、空白以外の連続（単語）をひっくり返す。空白はそのまま出す。 |
 | — | —（49問の外） | 57 | 673 | medium | [Parentheses Balance](https://yzujudge.com/problems/57) | 1回（最後 2025-09-30） | [既存](../answers/CPE26-143.cpp) |  |
 | — | —（49問の外） | 58 | 417 | medium | [Word Index](https://yzujudge.com/problems/58) | 1回（最後 2025-09-30） | [追加](../answers/YZU-0058.cpp) | 条件を満たす単語（アルファベット順に増える1〜5文字）を、短い順・辞書順にすべて作って番号を振り、map に入れる。問い合わせは map を引くだけ（なければ0）。 |
-| — | —（49問の外） | 59 | 907 | hard | [Winterim Backpacking Trip](https://yzujudge.com/problems/59) | 1回（最後 2025-09-30） | 答えなし |  |
-| — | —（49問の外） | 60 | 111 | hard | [History Grading](https://yzujudge.com/problems/60) | 1回（最後 2025-09-30） | 答えなし |  |
-| — | —（49問の外） | 61 | 13211 | hard | [Geonosis](https://yzujudge.com/problems/61) | 1回（最後 2025-09-30） | 答えなし |  |
+| — | —（49問の外） | 59 | 907 | hard | [Winterim Backpacking Trip](https://yzujudge.com/problems/59) | 1回（最後 2025-09-30） | [追加](../answers/YZU-0059.cpp) | 答え（1日の最長距離）X を二分探索する。X 以下で歩けるように貪欲に区切ったときの日数が K+1 以下なら可能（日数が少なければ途中で余分に泊まればよい）。 |
+| — | —（49問の外） | 60 | 111 | hard | [History Grading](https://yzujudge.com/problems/60) | 1回（最後 2025-09-30） | [追加](../answers/YZU-0060.cpp) | 「出来事 i の順位」を「順位 p の出来事」に直してから、正解の列と学生の列の最長共通部分列（LCS）の長さを求める。1つの数だけの行が来たら新しいテストケース。 |
+| — | —（49問の外） | 61 | 13211 | hard | [Geonosis](https://yzujudge.com/problems/61) | 1回（最後 2025-09-30） | [追加](../answers/YZU-0061.cpp) | 壊す順の逆に塔を「足していく」と考える。塔 k を足すたびに、k を経由する近道で全点対の距離を更新し（Floyd の1段分）、今ある塔どうしの距離の合計を足す。合計は long long。 |
 | — | —（49問の外） | 63 | 541 | easy | [Error Correction](https://yzujudge.com/problems/63) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0063.cpp) | 各行・各列の1の数を数える。奇数の行と列がどちらも0個なら OK、どちらも1個ずつならその交点を反転、それ以外は Corrupt。 |
 | — | —（49問の外） | 64 | 441 | medium | [Lotto](https://yzujudge.com/problems/64) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0064.cpp) | 6重ループで、小さい番号から順に6個選ぶ（自然に辞書順になる）。ケースとケースの間に空行を入れる。 |
 | — | —（49問の外） | 65 | 543 | medium | [Goldbach’s Conjecture](https://yzujudge.com/problems/65) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0065.cpp) | エラトステネスのふるいで100万未満の素数表を作る。a を3から増やし、a と n-a がどちらも素数になる最初の a が、差 b-a が最大の組。 |
 | — | —（49問の外） | 66 | 357 | medium | [Let Me Count The Ways](https://yzujudge.com/problems/66) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0066.cpp) | コインの組み合わせ数のDP。ways[x] に、コインを1種類ずつ使って x セントを作る方法の数を足し込む（順番を区別しない）。long long を使う。 |
-| — | —（49問の外） | 67 | 10740 | hard | [Not the Best](https://yzujudge.com/problems/67) | 1回（最後 2025-05-20） | 答えなし |  |
-| — | —（49問の外） | 68 | 1234 | hard | [RACING](https://yzujudge.com/problems/68) | 1回（最後 2025-05-20） | 答えなし |  |
+| — | —（49問の外） | 67 | 10740 | hard | [Not the Best](https://yzujudge.com/problems/67) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0067.cpp) | ダイクストラ法の変形。優先度付きキューから各点を最大 k 回まで取り出す。y を k 回目に取り出したときの距離が k 番目に短い道の長さ。取り出せなければ -1。 |
+| — | —（49問の外） | 68 | 1234 | hard | [RACING](https://yzujudge.com/problems/68) | 1回（最後 2025-05-20） | [追加](../answers/YZU-0068.cpp) | 輪をすべて切るには、カメラのない道が木（森）になればよい。カメラのない道を最大にしたいので、最大全域木（重い順に Kruskal）を作り、全体の費用 − 木の費用 が答え。 |
 | — | —（49問の外） | 70 | 10327 | easy | [Flip Sort](https://yzujudge.com/problems/70) | 1回（最後 2025-03-25） | [既存](../answers/CPE26-121.cpp) |  |
 | — | —（49問の外） | 71 | 10815 | medium | [Andy’s First Dictionary](https://yzujudge.com/problems/71) | 1回（最後 2025-03-25） | [追加](../answers/YZU-0071.cpp) | 全文字を見て、英字が続く間を1語として小文字にし、set（自動で重複なし・辞書順）に入れる。最後に順に出す。 |
 | — | —（49問の外） | 72 | 13242 | medium | [Pool Filling](https://yzujudge.com/problems/72) | 1回（最後 2025-03-25） | [追加](../answers/YZU-0072.cpp) | 連続する瓶の組 (i, j) を全部試す（3000本でも約450万通り）。合計量が容量以下で半分以上、混ざった温度（量で重みを付けた平均）が目標±5以内のものから、目標との差が一番小さい組を選ぶ。同じ差なら先に見つかった（番号が小さい）方を残す。 |
 | — | —（49問の外） | 73 | 12442 | medium | [Forwarding Emails](https://yzujudge.com/problems/73) | 1回（最後 2025-03-25） | [追加](../answers/YZU-0073.cpp) | 各人は1つの転送先を持つので、道をたどると最後は輪（サイクル）に入る。まだ決まっていない人から道をたどり、輪に当たったら輪の長さを、すでに決まった人に当たったらその値+1 を、戻りながら付ける。最大の人の、最小の番号を出す。 |
-| — | —（49問の外） | 74 | 10690 | hard | [Expression Again](https://yzujudge.com/problems/74) | 1回（最後 2025-03-25） | 答えなし |  |
-| — | —（49問の外） | 75 | 13204 | hard | [Count these Permutations](https://yzujudge.com/problems/75) | 1回（最後 2025-03-25） | 答えなし |  |
+| — | —（49問の外） | 74 | 10690 | hard | [Expression Again](https://yzujudge.com/problems/74) | 1回（最後 2025-03-25） | [追加](../answers/YZU-0074.cpp) | 全体の合計を S とすると、積は x×(S−x)（x は選んだ N 個の和）。「何個使って和がいくつになるか」を作れるかの DP（bitset）で、ちょうど N 個の和 x の候補を全部出し、積の最大と最小を求める。 |
+| — | —（49問の外） | 75 | 13204 | hard | [Count these Permutations](https://yzujudge.com/problems/75) | 1回（最後 2025-03-25） | [追加](../answers/YZU-0075.cpp) | 和が最大値 ⌊n²/2⌋ になるのは、前半の数をすべて後半へ、後半の数を前半へ移す並べ方。数えると n=2m なら (m!)²、n=2m+1 なら (2m+1)×(m!)²（n≤9 の全探索と一致を確認）。階乗は前もって mod 1000000007 で計算。 |
 | — | —（49問の外） | 76 | 12250 | easy | [Language Detection](https://yzujudge.com/problems/76) | 1回（最後 2024-12-10） | [追加](../answers/YZU-0076.cpp) | 挨拶の単語と言語を map に入れて引く。なければ UNKNOWN。# で終了。 |
 | — | —（49問の外） | 79 | 10273 | medium | [Eat or Not to Eat?](https://yzujudge.com/problems/79) | 1回（最後 2024-12-10） | [追加](../answers/YZU-0079.cpp) | 日ごとにシミュレーション。生きている牛のうち、その日の牛乳が最小の牛が1頭だけなら食べる（同点なら食べない）。牛の周期は最大10日なので全体の周期は2520日。食べる牛が出なくなって2520日たつか、牛が1頭になったら終わり。（最後の1頭は食べない、と解釈） |
-| — | —（49問の外） | 81 | 10626 | hard | [Buying Coke](https://yzujudge.com/problems/81) | 1回（最後 2024-12-10） | 答えなし |  |
-| — | —（49問の外） | 82 | 1657 | hard | [Game](https://yzujudge.com/problems/82) | 1回（最後 2024-12-10） | 答えなし |  |
+| — | —（49問の外） | 81 | 10626 | hard | [Buying Coke](https://yzujudge.com/problems/81) | 1回（最後 2024-12-10） | [追加](../answers/YZU-0081.cpp) | メモ化再帰。状態は (残りの本数, 5の枚数, 10の枚数)、1の枚数は残りのお金から決まる。1本の買い方は5通り（10を1枚、10と1を3枚、5を2枚、5と1を3枚、1を8枚）で、おつりを受け取った後の状態へ進み、入れた枚数の合計を最小にする。 |
+| — | —（49問の外） | 82 | 1657 | hard | [Game](https://yzujudge.com/problems/82) | 1回（最後 2024-12-10） | [追加](../answers/YZU-0082.cpp) | 候補の組をすべて持ち、発言のたびに絞る。S は和、P は積でグループ分けし、「分からない」と言ったら、その人のグループの大きさが1（＝分かってしまう）組を候補から消す。M 回のあと、次に話す人のグループの大きさが1の組が答え。小さい順に出す。 |
 | — | —（49問の外） | 118 | 11934 | easy | [Magic Formula](https://yzujudge.com/problems/118) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0118.cpp) | x=0..L を全部 f(x)=ax^2+bx+c で計算して d で割り切れる数を数える。負の値も出るので long long。0 0 0 0 0 で終了。 |
 | — | —（49問の外） | 120 | 834 | easy | [Continued Fractions](https://yzujudge.com/problems/120) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0120.cpp) | ユークリッドの互除法。商を順に並べると連分数になる（最初の商が b0）。 |
 | — | —（49問の外） | 121 | 12455 | medium | [Bars](https://yzujudge.com/problems/121) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0121.cpp) | 部分和問題。reach[x] = 長さ x を作れるか。棒ごとに大きい方から更新する（同じ棒を2回使わない）。 |
-| — | —（49問の外） | 122 | 512 | hard | [Spreadsheet Tracking](https://yzujudge.com/problems/122) | 1回（最後 2023-05-23） | 答えなし |  |
-| — | —（49問の外） | 123 | 828 | hard | [Deciphering Messages](https://yzujudge.com/problems/123) | 1回（最後 2023-05-23） | 答えなし |  |
-| — | —（49問の外） | 124 | 1714 | hard | [Keyboarding](https://yzujudge.com/problems/124) | 1回（最後 2023-05-23） | 答えなし |  |
+| — | —（49問の外） | 122 | 512 | hard | [Spreadsheet Tracking](https://yzujudge.com/problems/122) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0122.cpp) | 質問のセルの位置 (r, c) を、操作を順に追って動かす。削除で消えれば GONE、削除・挿入では前にある行（列）の数だけずらし、EX は2つの位置を入れ替える。表の間に空行。 |
+| — | —（49問の外） | 123 | 828 | hard | [Deciphering Messages](https://yzujudge.com/problems/123) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0123.cpp) | 暗号文を左から読み、各位置で「L の m 番目＋ciph(p)＋L の m+1 番目（p は L の文字）」の3文字か、「ciph(p)（p は L にない文字）」の1文字かを、深さ優先探索で試す（失敗した状態 (位置, m) を覚えて省く）。最後まで読めなければ error in encryption。 |
+| — | —（49問の外） | 124 | 1714 | hard | [Keyboarding](https://yzujudge.com/problems/124) | 1回（最後 2023-05-23） | [追加](../answers/YZU-0124.cpp) | 文字を1つずつ打つごとに、「今カーソルがどのマスにいるときの最小の手数」を表で持つ。各マスから4方向の移動先（次の違うキーのマス）を前もって求め、表を出発点とした幅優先探索で次の文字のキーまでの手数を求めて、打つ1手を足す。最後に * を打つ。 |
 | — | —（49問の外） | 126 | 11824 | easy | [A Minimum Land Price](https://yzujudge.com/problems/126) | 1回（最後 2023-03-21） | [追加](../answers/YZU-0126.cpp) | 大きい土地ほど先に（小さいべき乗で）買うのが最安。大きい順に並べ、年 t のとき 2×L^t を足す。5000000を超えたらその時点で Too expensive（べき乗のあふれを避ける）。 |
 | — | —（49問の外） | 127 | 13055 | easy | [Inception](https://yzujudge.com/problems/127) | 1回（最後 2023-03-21） | [追加](../answers/YZU-0127.cpp) | 夢の中の人を stack に入れる。Sleep で push、Kick で（空でなければ）pop、Test で先頭を出す。 |
 | — | —（49問の外） | 128 | 11240 | medium | [Antimonotonicity](https://yzujudge.com/problems/128) | 1回（最後 2023-03-21） | [追加](../answers/YZU-0128.cpp) | 先頭から見て、「下がる→上がる→…」の順に折れ線の山と谷を数える貪欲法。次が欲しい向きと逆に進んだら、基準の値を更新する（谷は小さいほど、山は大きいほどよい）。 |
 | — | —（49問の外） | 129 | 160 | medium | [Factors and Factorials](https://yzujudge.com/problems/129) | 1回（最後 2023-03-21） | [追加](../answers/YZU-0129.cpp) | N 以下の素数 p ごとに、N! に含まれる p の個数 = N/p + N/p² + … を求める。1行に15個まで、3桁右寄せで出し、続きの行は6文字下げる。 |
-| — | —（49問の外） | 130 | 1366 | hard | [Martian Mining](https://yzujudge.com/problems/130) | 1回（最後 2023-03-21） | 答えなし |  |
+| — | —（49問の外） | 130 | 1366 | hard | [Martian Mining](https://yzujudge.com/problems/130) | 1回（最後 2023-03-21） | [追加](../answers/YZU-0130.cpp) | dp[i][j] = 北西の i×j の範囲での最大。i 行目を全部西向き（その行の1〜j列の鉱物1の和）にするか、j 列目を全部北向き（その列の1〜i行の鉱物2の和）にするかの大きい方。行と列の累積和を使う。 |
 | — | —（49問の外） | 133 | 10789 | easy | [Prime Frequency](https://yzujudge.com/problems/133) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0133.cpp) | 文字ごとの出現回数を数え、回数が素数の文字を ASCII 順に並べる。なければ empty。 |
 | — | —（49問の外） | 134 | 10903 | medium | [Rock-Paper-Scissors Tournament](https://yzujudge.com/problems/134) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0134.cpp) | 勝ち数 w と負け数 l を数える。rock>scissors、scissors>paper、paper>rock。w/(w+l) を小数3桁で出し、1試合もなければ「-」。ケースの間に空行。 |
 | — | —（49問の外） | 135 | 10336 | medium | [Rank the Languages](https://yzujudge.com/problems/135) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0135.cpp) | 同じ文字がつながった領域を深さ優先探索で数える（上下左右）。言語ごとの個数を、多い順・同数ならアルファベット順に並べる。 |
 | — | —（49問の外） | 136 | 300 | medium | [Maya Calendar](https://yzujudge.com/problems/136) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0136.cpp) | Haab の日付を「世界の最初の日からの日数」に直す（年×365 + 月番号×20 + 日）。Tzolkin は 日数%13+1 が数、日数%20 が名前、日数/260 が年。 |
-| — | —（49問の外） | 137 | 11584 | hard | [Partitioning by Palindromes](https://yzujudge.com/problems/137) | 1回（最後 2022-12-13） | 答えなし |  |
-| — | —（49問の外） | 138 | 10635 | hard | [Prince and Princess](https://yzujudge.com/problems/138) | 1回（最後 2022-12-13） | 答えなし |  |
+| — | —（49問の外） | 137 | 11584 | hard | [Partitioning by Palindromes](https://yzujudge.com/problems/137) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0137.cpp) | pal[i][j] = s[i..j] が回文か、を短い順に求める。dp[j] = 先頭 j 文字を分ける最小の個数 = min(dp[i] + 1)（s[i..j-1] が回文のとき）。 |
+| — | —（49問の外） | 138 | 10635 | hard | [Prince and Princess](https://yzujudge.com/problems/138) | 1回（最後 2022-12-13） | [追加](../answers/YZU-0138.cpp) | どちらの道も同じマスを2回通らないので、王子の道での順番に番号を付け替えると、最長共通部分列は王女の列の最長増加部分列（LIS）になる。LIS は二分探索で O(n log n)。 |
 | — | —（49問の外） | 140 | 11219 | easy | [How old are you?](https://yzujudge.com/problems/140) | 1回（最後 2022-10-18） | [既存](../answers/CPE26-033.cpp) |  |
 | — | —（49問の外） | 141 | 1339 | medium | [Ancient Cipher](https://yzujudge.com/problems/141) | 1回（最後 2022-10-18） | [追加](../answers/YZU-0141.cpp) | 文字を1対1で置き換えてから並べ替えただけなので、「各文字の出現回数」を小さい順に並べた列が、2つの文字列で同じなら YES。 |
 | — | —（49問の外） | 142 | 11957 | medium | [Checkers](https://yzujudge.com/problems/142) | 1回（最後 2022-10-18） | [追加](../answers/YZU-0142.cpp) | 下から上へのDP。dp[r][c] = そのマスへ来る道の数。白は斜め上の空きマスへ進み、斜め上が黒ならその奥の空きマスへ跳ぶ。一番上の行に着いたら終わり（そこからは進まない）。答えは一番上の行の合計を 1000007 で割った余り。 |
-| — | —（49問の外） | 143 | 815 | hard | [Flooded!](https://yzujudge.com/problems/143) | 1回（最後 2022-10-18） | 答えなし |  |
-| — | —（49問の外） | 144 | 10397 | hard | [Connect the Campus](https://yzujudge.com/problems/144) | 1回（最後 2022-10-18） | 答えなし |  |
+| — | —（49問の外） | 143 | 815 | hard | [Flooded!](https://yzujudge.com/problems/143) | 1回（最後 2022-10-18） | [追加](../answers/YZU-0143.cpp) | 標高を低い順に並べ、低い方から k 個のマスに水がたまると考える。水位 = (水の量/100 + 低い k 個の標高の和) / k が、次に高いマスの標高以下になる最小の k を探す。沈むマスの割合は k/全体。小数2桁は四捨五入（0.005 ちょうどは切り上げ）になるよう小さな値を足す。 |
+| — | —（49問の外） | 144 | 10397 | hard | [Connect the Campus](https://yzujudge.com/problems/144) | 1回（最後 2022-10-18） | [追加](../answers/YZU-0144.cpp) | すでにある線は長さ0の辺として、全点を結ぶ最小全域木を Prim 法（O(N²)）で作る。新しく足す線の長さの合計を小数2桁で出す。 |
 | — | —（49問の外） | 147 | 11000 | easy | [Bee](https://yzujudge.com/problems/147) | 1回（最後 2022-05-24） | [追加](../answers/YZU-0147.cpp) | オス m とメス f を毎年更新: 新オス=m+f、新メス=1+m（不死の1匹＋オスが産んだメス）。合計=オス+メス。 |
 | — | —（49問の外） | 148 | 12592 | medium | [Slogan Learning of Princess](https://yzujudge.com/problems/148) | 1回（最後 2022-05-24） | [追加](../answers/YZU-0148.cpp) | 1行目をキー、2行目を値にした map を作り、質問の行に対応する2行目を出す。スペースを含むので getline で読む。 |
-| — | —（49問の外） | 149 | 1640 | hard | [The Counting Problem](https://yzujudge.com/problems/149) | 1回（最後 2022-05-24） | 答えなし |  |
-| — | —（49問の外） | 150 | 108 | hard | [Maximum Sum](https://yzujudge.com/problems/150) | 1回（最後 2022-05-24） | 答えなし |  |
+| — | —（49問の外） | 149 | 1640 | hard | [The Counting Problem](https://yzujudge.com/problems/149) | 1回（最後 2022-05-24） | [追加](../answers/YZU-0149.cpp) | f(n, d) = 1〜n に出る数字 d の個数を、桁ごとに数える（上の桁・今の桁・下の桁に分ける。0 は先頭に来ないように補正）。答えは f(b,d) − f(a−1,d)。a>b なら入れ替える。 |
+| — | —（49問の外） | 150 | 108 | hard | [Maximum Sum](https://yzujudge.com/problems/150) | 1回（最後 2022-05-24） | [追加](../answers/YZU-0150.cpp) | 上の行 i と下の行 j を決め、その間の列ごとの和（累積和）を1列の数列とみて、最大の連続和（Kadane 法）を求める。O(N³)。 |
 | — | —（49問の外） | 151 | 674 | medium | [Coin Change](https://yzujudge.com/problems/151) | 1回（最後 2022-05-24） | [追加](../answers/YZU-0151.cpp) | コイン1, 5, 10, 25, 50 の組み合わせ数のDP。ways[0]=1 から、コイン1種類ずつ ways[x] += ways[x-c]。 |
 | — | —（49問の外） | 153 | 12908 | easy | [The book thief](https://yzujudge.com/problems/153) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0153.cpp) | 1〜n の合計 n(n+1)/2 が s より大きくなる最初の n を探す。その差が忘れたページ。 |
 | — | —（49問の外） | 155 | 13171 | easy | [Pixel Art](https://yzujudge.com/problems/155) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0155.cpp) | 必要な絵の具を文字ごとに数え、持っている量を引く。どれかが負なら NO、そうでなければ YES と残り。 |
 | — | —（49問の外） | 156 | 11360 | medium | [Having Fun with Matrices](https://yzujudge.com/problems/156) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0156.cpp) | 操作を順に実行する。row/col は入れ替え、inc/dec は全マスを±1して mod 10、transpose は行と列の入れ替え。各ケースの後ろに空行。 |
 | — | —（49問の外） | 157 | 10326 | medium | [The Polynomial Equation](https://yzujudge.com/problems/157) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0157.cpp) | (x - r1)(x - r2)… を順に掛けて係数を作る。出力は高い次数から、係数0の項は飛ばし、係数が1なら数字を省略、定数項は0でも必ず書く。 |
-| — | —（49問の外） | 158 | 12627 | hard | [Erratic Expansion](https://yzujudge.com/problems/158) | 1回（最後 2022-03-22） | 答えなし |  |
-| — | —（49問の外） | 159 | 11659 | hard | [Informants](https://yzujudge.com/problems/159) | 1回（最後 2022-03-22） | 答えなし |  |
+| — | —（49問の外） | 158 | 12627 | hard | [Erratic Expansion](https://yzujudge.com/problems/158) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0158.cpp) | g(k, i) = k 時間後の上から i 行にある赤の数。上半分には赤い (k−1) の図が2つ、下半分には赤い図が1つ（左下）と青。i が半分以上なら 2·3^(k−1) + g(k−1, i−半分)、そうでなければ 2·g(k−1, i)。答えは g(K,B) − g(K,A−1)。 |
+| — | —（49問の外） | 159 | 11659 | hard | [Informants](https://yzujudge.com/problems/159) | 1回（最後 2022-03-22） | [追加](../answers/YZU-0159.cpp) | 人数が20人以下なので、信頼できる人の集合 2^20 通りを全部試す。集合の中の人の発言（「y は信頼できる」なら y が集合にいる、「できない」なら集合にいない）がすべて正しい集合のうち、最大の人数を出す。発言はビットの集合にまとめて速く調べる。 |
 | — | —（49問の外） | 160 | 1260 | easy | [Sales](https://yzujudge.com/problems/160) | 1回（最後 2021-12-21） | [追加](../answers/YZU-0160.cpp) | 2日目以降、それ以前で売上が自分以下の日を二重ループで数えて足す（n≤1000なので十分速い）。 |
 | — | —（49問の外） | 161 | 11728 | easy | [Alternate Task](https://yzujudge.com/problems/161) | 1回（最後 2021-12-21） | [既存](../answers/CPE26-094.cpp) |  |
 | — | —（49問の外） | 163 | 11078 | medium | [Open Credit System](https://yzujudge.com/problems/163) | 1回（最後 2021-12-21） | [追加](../answers/YZU-0163.cpp) | 左から見て「ここまでの最大値」を持ち、各 j について 最大値 - a[j] を計算して、その最大を出す（負にもなる）。 |
 | — | —（49問の外） | 164 | 10800 | medium | [Not That Kind of Graph](https://yzujudge.com/problems/164) | 1回（最後 2021-12-21） | [既存](../answers/CPE26-074.cpp) |  |
-| — | —（49問の外） | 165 | 11792 | hard | [Krochanska is Here!](https://yzujudge.com/problems/165) | 1回（最後 2021-12-21） | 答えなし |  |
-| — | —（49問の外） | 166 | 12911 | hard | [Subset sum](https://yzujudge.com/problems/166) | 1回（最後 2021-12-21） | 答えなし |  |
+| — | —（49問の外） | 165 | 11792 | hard | [Krochanska is Here!](https://yzujudge.com/problems/165) | 1回（最後 2021-12-21） | [追加](../answers/YZU-0165.cpp) | 2本以上の路線が通る駅が重要な駅。駅を点、路線の隣どうしを辺とするグラフで、重要な駅それぞれから幅優先探索し、ほかの重要な駅までの距離の合計が最小の駅（同じなら番号が小さい駅）を選ぶ（平均の比較は合計の比較と同じ）。 |
+| — | —（49問の外） | 166 | 12911 | hard | [Subset sum](https://yzujudge.com/problems/166) | 1回（最後 2021-12-21） | [追加](../answers/YZU-0166.cpp) | 半分全列挙。前半と後半それぞれの部分集合の和をすべて作り、後半の和を並べ替えて「T − 前半の和」の個数を二分探索で数える。空集合どうしの組（T=0 のとき1つ）は引く。 |
 | — | —（49問の外） | 167 | 12959 | easy | [Strategy Game](https://yzujudge.com/problems/167) | 1回（最後 2021-10-19） | [追加](../answers/YZU-0167.cpp) | 選手ごとに合計点を足し、最大の人を選ぶ。同点なら後ろ（番号が大きい）人が勝つので >= で更新。 |
 | — | —（49問の外） | 169 | 12970 | medium | [Alcoholic Pilots](https://yzujudge.com/problems/169) | 1回（最後 2021-10-19） | [追加](../answers/YZU-0169.cpp) | 到着時間は d1/v1 と d2/v2。通分して d1*v2 < d2*v1 なら機長の勝ち。平均は (d1*v2 + d2*v1) / (2*v1*v2) を約分して、分母が1なら整数で出す。 |
 | — | —（49問の外） | 170 | 12869 | medium | [Zeroes](https://yzujudge.com/problems/170) | 1回（最後 2021-10-19） | [追加](../answers/YZU-0170.cpp) | v! の末尾の0の数は、v が5の倍数になる所でだけ増える。だから low〜high の異なる値の数は 1 + (high/5 - low/5)。 |
-| — | —（49問の外） | 171 | 380 | hard | [Call Forwarding](https://yzujudge.com/problems/171) | 1回（最後 2021-10-19） | 答えなし |  |
-| — | —（49問の外） | 172 | 11258 | hard | [String Partition](https://yzujudge.com/problems/172) | 1回（最後 2021-10-19） | 答えなし |  |
+| — | —（49問の外） | 171 | 380 | hard | [Call Forwarding](https://yzujudge.com/problems/171) | 1回（最後 2021-10-19） | [追加](../answers/YZU-0171.cpp) | 呼び出しごとに転送をたどる。その時刻に有効な転送（開始〜開始+期間、両端含む）があれば次の内線へ進み、すでに通った内線に戻ったら 9999。転送がなければその内線が鳴る。数字は4桁で出す。 |
+| — | —（49問の外） | 172 | 11258 | hard | [String Partition](https://yzujudge.com/problems/172) | 1回（最後 2021-10-19） | [追加](../answers/YZU-0172.cpp) | dp[i] = i 文字目以降を分けたときの最大の和。i から始まる長さ1〜10の切れ目を試し、先頭が0の2桁以上と 2147483647 を超えるものは除く。long long。 |
 | — | —（49問の外） | 174 | 10921 | easy | [Find the Telephone](https://yzujudge.com/problems/174) | 1回（最後 2021-03-23） | [既存](../answers/CPE26-024.cpp) |  |
 | — | —（49問の外） | 175 | 725 | medium | [Division](https://yzujudge.com/problems/175) | 1回（最後 2021-03-23） | [追加](../answers/YZU-0175.cpp) | 割る数 fghij を 01234〜98765 で全部試し、割られる数 abcde = N × fghij を作る。10桁がすべて違えば解。fghij を増やすと abcde も増えるので、順に出せば昇順になる。 |
 | — | —（49問の外） | 176 | 11489 | medium | [Integer Game](https://yzujudge.com/problems/176) | 1回（最後 2021-03-23） | [追加](../answers/YZU-0176.cpp) | 数字を「3で割った余り」で分け、余り0の数字の個数を c0 とする。合計が3の倍数なら、先手は余り0の数字しか取れないので c0 が奇数なら S、偶数なら T。合計が3の倍数でないなら、先手は合計と同じ余りの数字を取らないといけない（なければ T）。取ったあとは後手が先手の立場になるので、c0 が偶数なら S。 |
-| — | —（49問の外） | 177 | 12218 | hard | [An Industrial Spy](https://yzujudge.com/problems/177) | 1回（最後 2021-03-23） | 答えなし |  |
-| — | —（49問の外） | 178 | 11495 | hard | [Bubbles and Buckets](https://yzujudge.com/problems/178) | 1回（最後 2021-03-23） | 答えなし |  |
-| — | —（49問の外） | 179 | 709 | hard | [Formatting Text](https://yzujudge.com/problems/179) | 1回（最後 2021-03-23） | 答えなし |  |
+| — | —（49問の外） | 177 | 12218 | hard | [An Industrial Spy](https://yzujudge.com/problems/177) | 1回（最後 2021-03-23） | [追加](../answers/YZU-0177.cpp) | 1000万未満の素数表をふるいで作る。カードの選び方と並べ方をすべて試して数を作り（先頭の0は数値にすると自然に消える）、set に入れて重複を除き、素数の個数を数える。 |
+| — | —（49問の外） | 178 | 11495 | hard | [Bubbles and Buckets](https://yzujudge.com/problems/178) | 1回（最後 2021-03-23） | [追加](../answers/YZU-0178.cpp) | 1回の交換で逆順の組（転倒）はちょうど1つ減るので、手数の合計は転倒数。マージソートで数え、奇数なら先手の Marcelo、偶数なら Carlos の勝ち。 |
+| — | —（49問の外） | 179 | 709 | hard | [Formatting Text](https://yzujudge.com/problems/179) | 1回（最後 2021-03-23） | [追加](../answers/YZU-0179.cpp) | 後ろからの DP。best[i] = i 番目の単語以降を並べる最小の費用。1行に入れる単語の範囲を決めると、空白の配り方は「なるべく均等、多い分は後ろの隙間へ」が費用最小かつ前の隙間が小さい。費用が同じときは、隙間の列を前から比べて小さい方を選ぶ（列を実際に作って比べる）。 |
 | — | —（49問の外） | 180 | 11689 | easy | [Soda Surpler](https://yzujudge.com/problems/180) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0180.cpp) | 空きびんが c 本以上ある間、c本ごとに1本飲む。飲んだ分だけ空きびんが戻る。 |
 | — | —（49問の外） | 181 | 10188 | medium | [Automated Judge Script](https://yzujudge.com/problems/181) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0181.cpp) | 正解と提出を行ごとに読み、改行でつないだ文字列が完全に同じなら Accepted。空白と改行を除いて同じなら Presentation Error。それ以外は Wrong Answer。最後の数字は、正解の文字数（空白は含み、改行は含まない）。 |
-| — | —（49問の外） | 183 | 11536 | hard | [Smallest Sub-Array](https://yzujudge.com/problems/183) | 1回（最後 2020-12-22） | 答えなし |  |
-| — | —（49問の外） | 184 | 11960 | hard | [Divisor Game](https://yzujudge.com/problems/184) | 1回（最後 2020-12-22） | 答えなし |  |
-| — | —（49問の外） | 185 | 12319 | hard | [Edgetown’s Traffic Jams](https://yzujudge.com/problems/185) | 1回（最後 2020-12-22） | 答えなし |  |
-| — | —（49問の外） | 186 | 11633 | hard | [Food portion size](https://yzujudge.com/problems/186) | 1回（最後 2020-12-22） | 答えなし |  |
+| — | —（49問の外） | 183 | 11536 | hard | [Smallest Sub-Array](https://yzujudge.com/problems/183) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0183.cpp) | 列を作りながら尺取り法（左端と右端の2本の指）。1〜K の数ごとに窓の中の個数を数え、全種類そろっている間は左端を縮めて最短の長さを更新する。K より大きい値は無視。 |
+| — | —（49問の外） | 184 | 11960 | hard | [Divisor Game](https://yzujudge.com/problems/184) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0184.cpp) | 100万までの約数の個数を「倍数に1を足す」ふるいでまとめて求め、先頭から「ここまでで約数が最も多い数（同数なら大きい方）」を前もって決めておく。 |
+| — | —（49問の外） | 185 | 12319 | hard | [Edgetown’s Traffic Jams](https://yzujudge.com/problems/185) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0185.cpp) | 2つの道路網それぞれで、全点から幅優先探索して最短距離を求める。今の計画で x 離れた組すべてで、新しい計画の距離が存在して A·x + B 以下なら Yes。あわせて今の計画の最短距離の最大を出す。 |
+| — | —（49問の外） | 186 | 11633 | hard | [Food portion size](https://yzujudge.com/problems/186) | 1回（最後 2020-12-22） | [追加](../answers/YZU-0186.cpp) | 量 S を大きくすると、皿の数が変わらない間は費用が増えるだけなので、最適な S は「誰かの量 y を c 皿（c=1〜3）でちょうど食べきる」S = y/c のどれか。3皿以内の条件（S ≥ 最大の y / 3）を満たす候補を全部、分数のまま正確に計算して最小を選び、約分して出す。 |
 | — | —（49問の外） | 188 | 458 | easy | [The Decoder](https://yzujudge.com/problems/188) | 1回（最後 2020-10-20） | [追加](../answers/YZU-0188.cpp) | 例から、全ての文字が ASCII で7ずれている（'1'→'*'）。各文字から7を引く。 |
 | — | —（49問の外） | 189 | 389 | medium | [Basically Speaking](https://yzujudge.com/problems/189) | 1回（最後 2020-10-20） | [追加](../answers/YZU-0189.cpp) | 入力の数を元の進数で読んで整数にし、目標の進数に直す。7桁にそろえる（短ければ0で埋め、長ければ右の7桁）。 |
 | — | —（49問の外） | 190 | 10267 | medium | [Graphical Editor](https://yzujudge.com/problems/190) | 1回（最後 2020-10-20） | [追加](../answers/YZU-0190.cpp) | 命令を1行ずつ読んで画像（文字の表）を書き換える。範囲の外のマスは無視。端点は小さい方から大きい方へ並べ直す。F は同じ色でつながる領域を幅優先探索で塗る。 |
 | — | —（49問の外） | 191 | 615 | medium | [Is It A Tree?](https://yzujudge.com/problems/191) | 1回（最後 2020-10-20） | [追加](../answers/YZU-0191.cpp) | 辺を読んで、各点に向かう辺の数を数える。根（向かう辺が0）がちょうど1つ、ほかは向かう辺がちょうど1つ、根から全ての点に行けるなら木。空の入力（0 0 だけ）は根のない木として扱う。 |
 | — | —（49問の外） | 192 | 1746 | hard | [String Theory](https://yzujudge.com/problems/192) | 1回（最後 2020-10-20） | 答えなし |  |
-| — | —（49問の外） | 193 | 165 | hard | [Stamps](https://yzujudge.com/problems/193) | 1回（最後 2020-10-20） | 答えなし |  |
+| — | —（49問の外） | 193 | 165 | hard | [Stamps](https://yzujudge.com/problems/193) | 1回（最後 2020-10-20） | [追加](../answers/YZU-0193.cpp) | 切手の値を小さい順にバックトラックで決める。次の値は「前の値+1」から「今払える最大+1」まで（それより大きいと、すきまができる）。値を決めるたびに、h 枚以内で払える最小枚数の DP で連続して払える最大額を求め、最大を記録する。 |
 | — | —（49問の外） | 194 | 11498 | easy | [Division of Nlogonia](https://yzujudge.com/problems/194) | 1回（最後 2020-06-09） | [追加](../answers/YZU-0194.cpp) | 分割点 (N,M) と家 (X,Y) を比べる。X==N か Y==M なら divisa、Y>M なら北、X>N なら東で NO/NE/SO/SE を決める。 |
 | — | —（49問の外） | 195 | 1368 | medium | [DNA Consensus String](https://yzujudge.com/problems/195) | 1回（最後 2020-06-09） | [追加](../answers/YZU-0195.cpp) | 各列で一番多い文字を選ぶのが、その列の距離を最小にする。同数ならアルファベット順で先（A, C, G, T の順に調べて、より多いときだけ更新）。距離の合計は m − 最大の個数 を列ごとに足す。 |
 | — | —（49問の外） | 196 | 855 | medium | [Lunch in Grid City](https://yzujudge.com/problems/196) | 1回（最後 2020-06-09） | [追加](../answers/YZU-0196.cpp) | 道のりの合計（マンハッタン距離）は、通りと大通りを別々に考えられる。それぞれの中央値が最小で、同点なら小さい方（並べて (F-1)/2 番目）を選ぶ。 |
-| — | —（49問の外） | 198 | 10130 | hard | [SuperSale](https://yzujudge.com/problems/198) | 1回（最後 2020-06-09） | 答えなし |  |
-| — | —（49問の外） | 199 | 10583 | hard | [Ubiquitous Religions](https://yzujudge.com/problems/199) | 1回（最後 2020-06-09） | 答えなし |  |
+| — | —（49問の外） | 198 | 10130 | hard | [SuperSale](https://yzujudge.com/problems/198) | 1回（最後 2020-06-09） | [追加](../answers/YZU-0198.cpp) | 0/1 ナップサック。重さの上限30までの「最大の値段」を DP で1回求め、家族それぞれの上限での値を足す（1人1種類1個なので、人ごとに独立）。 |
+| — | —（49問の外） | 199 | 10583 | hard | [Ubiquitous Religions](https://yzujudge.com/problems/199) | 1回（最後 2020-06-09） | [追加](../answers/YZU-0199.cpp) | Union-Find（同じ仲間をまとめる木）。同じ宗教の組を合併するたびに、グループの数を1減らす。最初は n グループ。 |
 | — | —（49問の外） | 200 | 263 | medium | [Number Chains](https://yzujudge.com/problems/200) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0200.cpp) | 数字を大きい順・小さい順に並べ替えて引き算し、新しい数が今までに出ていたら止める。出力は各ステップの式と、異なる数の個数（最初の数も含む）。 |
 | — | —（49問の外） | 201 | 1237 | medium | [Expert Enough?](https://yzujudge.com/problems/201) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0201.cpp) | 質問の価格ごとに、範囲（両端を含む）に入るメーカーを数える。ちょうど1社ならその名前、そうでなければ UNDETERMINED。ケースの間に空行。 |
 | — | —（49問の外） | 202 | 12918 | medium | [Lucky Thief](https://yzujudge.com/problems/202) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0202.cpp) | 最悪の場合、1本目の鍵は m-1 回、2本目は m-2 回、…と試す。最後の鍵は試さなくてよい。合計は n×m − n(n+1)/2。 |
-| — | —（49問の外） | 203 | 1316 | hard | [Supermarket](https://yzujudge.com/problems/203) | 1回（最後 2020-05-26） | 答えなし |  |
-| — | —（49問の外） | 204 | 11730 | hard | [Number Transformation](https://yzujudge.com/problems/204) | 1回（最後 2020-05-26） | 答えなし |  |
-| — | —（49問の外） | 205 | 11284 | hard | [Shopping Trip](https://yzujudge.com/problems/205) | 1回（最後 2020-05-26） | 答えなし |  |
+| — | —（49問の外） | 203 | 1316 | hard | [Supermarket](https://yzujudge.com/problems/203) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0203.cpp) | 利益の大きい順に見て、締切 d 以前で空いているいちばん遅い時間枠に入れる（貪欲法）。空き枠は Union-Find で「次に左の空き」をたどって速く探す。 |
+| — | —（49問の外） | 204 | 11730 | hard | [Number Transformation](https://yzujudge.com/problems/204) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0204.cpp) | 数を点とみて幅優先探索。A から A+x（x は A 自身以外の素因数）へ1手で進む。T を超える数は捨てる。届かなければ -1。 |
+| — | —（49問の外） | 205 | 11284 | hard | [Shopping Trip](https://yzujudge.com/problems/205) | 1回（最後 2020-05-26） | [追加](../answers/YZU-0205.cpp) | お金は誤差を避けるためセント（100倍の整数）にする。Floyd–Warshall で全地点間の最短の運転費を求め、DVD のある店（同じ店はまとめる、最大12店）について「回った店の集合と今いる店」の巡回 DP（ビット DP）で、最後に家へ戻るまでの「節約額 − 運転費」の最大を求める。 |
 | — | —（49問の外） | 206 | 11677 | easy | [Alarm Clock](https://yzujudge.com/problems/206) | 1回（最後 2019-12-17） | [追加](../answers/YZU-0206.cpp) | 両方を「分」に直して引く。0以下なら翌日なので1440を足す。0 0 0 0 で終了。 |
 | — | —（49問の外） | 208 | 12820 | medium | [Cool Word](https://yzujudge.com/problems/208) | 1回（最後 2019-12-17） | [既存](../answers/CPE26-132.cpp) |  |
-| — | —（49問の外） | 209 | 13257 | hard | [License Plates](https://yzujudge.com/problems/209) | 1回（最後 2019-12-17） | 答えなし |  |
-| — | —（49問の外） | 210 | 544 | hard | [Heavy Cargo](https://yzujudge.com/problems/210) | 1回（最後 2019-12-17） | 答えなし |  |
-| — | —（49問の外） | 211 | 11987 | hard | [Almost Union-Find](https://yzujudge.com/problems/211) | 1回（最後 2019-12-17） | 答えなし |  |
+| — | —（49問の外） | 209 | 13257 | hard | [License Plates](https://yzujudge.com/problems/209) | 1回（最後 2019-12-17） | [追加](../answers/YZU-0209.cpp) | 3文字 (a,b,c) が作れるのは「a が最初に出る位置」と「c が最後に出る位置」の間に b があるとき。各文字の出る位置の一覧を二分探索して、26×26×26 通りをすべて調べる。 |
+| — | —（49問の外） | 210 | 544 | hard | [Heavy Cargo](https://yzujudge.com/problems/210) | 1回（最後 2019-12-17） | [追加](../answers/YZU-0210.cpp) | 「通る道の制限の最小」を最大にする道を探す。Floyd–Warshall の足し算を「min を取って max を残す」に変えて、全都市の組の最大積載量を求める。都市名は map で番号にする。 |
+| — | —（49問の外） | 211 | 11987 | hard | [Almost Union-Find](https://yzujudge.com/problems/211) | 1回（最後 2019-12-17） | [追加](../answers/YZU-0211.cpp) | 要素 p を動かすと木の形が壊れるので、要素ごとに「今の節点番号」を持つ。動かすときは古い集合の個数と合計から p を引き、p に新しい節点を割り当てて q の集合へつなぐ。根で個数と合計を管理する Union-Find。 |
 | — | —（49問の外） | 212 | 11541 | easy | [Decoding](https://yzujudge.com/problems/212) | 1回（最後 2019-09-24） | [既存](../answers/CPE26-022.cpp) |  |
 | — | —（49問の外） | 214 | 255 | medium | [Correct Move](https://yzujudge.com/problems/214) | 1回（最後 2019-09-24） | [追加](../answers/YZU-0214.cpp) | 盤面を (行, 列) に直して順に判定する。同じ位置なら Illegal state。クイーンの移動先が同じ行か列でない・元と同じ・王を飛び越える/王の上なら Illegal move。移動先が王の隣（上下左右）なら Move not allowed。最後に、王の上下左右の動き先のうち、盤内で、クイーンの新しい位置でなく、クイーンの新しい位置と同じ行か列でないものが無ければ Stop、あれば Continue。 |
-| — | —（49問の外） | 215 | 679 | hard | [Dropping Balls](https://yzujudge.com/problems/215) | 1回（最後 2019-09-24） | 答えなし |  |
-| — | —（49問の外） | 217 | 11456 | hard | [Trainsorting](https://yzujudge.com/problems/217) | 1回（最後 2019-09-24） | 答えなし |  |
+| — | —（49問の外） | 215 | 679 | hard | [Dropping Balls](https://yzujudge.com/problems/215) | 1回（最後 2019-09-24） | [追加](../answers/YZU-0215.cpp) | 根の切り替えは交互なので、I 番目の玉は I が奇数なら左へ行き、その子で (I+1)/2 番目の玉になる。偶数なら右へ行き I/2 番目になる。これを深さ D-1 回くり返す。 |
+| — | —（49問の外） | 217 | 11456 | hard | [Trainsorting](https://yzujudge.com/problems/217) | 1回（最後 2019-09-24） | [追加](../answers/YZU-0217.cpp) | 最初に受け入れる車 i を決めると、それより後に来る重い車は前へ（i から始まる増加列）、軽い車は後ろへ（i から始まる減少列）つなぐ。後ろから O(n²) の DP で両方の長さを求め、増加+減少-1 の最大が答え。 |
 | — | —（49問の外） | 218 | 1594 | easy | [Ducci Sequence](https://yzujudge.com/problems/218) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0218.cpp) | 隣との差の絶対値を取る操作を最大1000回くり返す。全部0になれば ZERO、ならなければ LOOP。 |
 | — | —（49問の外） | 219 | 11220 | medium | [Decoding the message.](https://yzujudge.com/problems/219) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0219.cpp) | 行ごとに単語を左から見て、必要な位置（1文字目、2文字目…）の文字が取れる単語だけから1文字ずつ取る。短くて取れない単語は飛ばし、位置は進めない。ケースは空行で区切られている。 |
 | — | —（49問の外） | 221 | 846 | medium | [Steps](https://yzujudge.com/problems/221) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0221.cpp) | 距離 d = y-x。歩幅を 1,2,…,n,…,2,1 と増減させると、2n-1 歩で n² 進める。n = floor(√d) として、d == n² なら 2n-1、d <= n²+n なら 2n、それ以外は 2n+1（d=0 は0歩）。 |
-| — | —（49問の外） | 222 | 1056 | hard | [Degrees of Separation](https://yzujudge.com/problems/222) | 1回（最後 2019-05-28） | 答えなし |  |
+| — | —（49問の外） | 222 | 1056 | hard | [Degrees of Separation](https://yzujudge.com/problems/222) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0222.cpp) | 名前を番号にして Floyd–Warshall で全員の組の最短距離を出し、その最大を答える。つながっていない組がある、または一度も出てこない人がいる（名前の数が P 未満）なら DISCONNECTED。 |
 | — | —（49問の外） | 223 | 10810 | medium | [Ultra-QuickSort](https://yzujudge.com/problems/223) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0223.cpp) | 隣同士の入れ替えの最小回数＝逆順の組（i<j で a[i]>a[j]）の数。マージソートの途中で数える。long long を使う。 |
-| — | —（49問の外） | 224 | 12096 | hard | [The SetStack Computer](https://yzujudge.com/problems/224) | 1回（最後 2019-05-28） | 答えなし |  |
+| — | —（49問の外） | 224 | 12096 | hard | [The SetStack Computer](https://yzujudge.com/problems/224) | 1回（最後 2019-05-28） | [追加](../answers/YZU-0224.cpp) | 集合そのものを扱うと重いので、集合ごとに番号を付ける（map で「番号の set」→番号）。集合の中身は「要素の集合の番号」の set で表す。スタックには番号を積み、各命令で集合を作って番号に直し、てっぺんの大きさを出す。 |
 | — | —（49問の外） | 225 | 11678 | medium | [Cards' Exchange](https://yzujudge.com/problems/225) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0225.cpp) | 重複を除いた集合にして、Alice だけが持つカードの数 a、Betty だけが持つ数 b を数える。交換できる最大は min(a, b)。 |
 | — | —（49問の外） | 226 | 1583 | easy | [Digit Generator](https://yzujudge.com/problems/226) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0226.cpp) | N の生成元 x は N より小さく、x+(各桁の和)=N。x は N-60 以上しかありえない（桁の和は最大45）ので、小さい順に試して最初に見つかったものを出す。 |
 | — | —（49問の外） | 228 | 10530 | medium | [Guessing Game](https://yzujudge.com/problems/228) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0228.cpp) | 答えられる数の範囲を [lo, hi]（最初は1〜10）で持つ。too high なら hi を guess-1 に、too low なら lo を guess+1 に狭める。right on の数が範囲内なら honest。 |
-| — | —（49問の外） | 229 | 1207 | hard | [AGTC](https://yzujudge.com/problems/229) | 1回（最後 2019-03-26） | 答えなし |  |
-| — | —（49問の外） | 230 | 11747 | hard | [Heavy Cycle Edges](https://yzujudge.com/problems/230) | 1回（最後 2019-03-26） | 答えなし |  |
-| — | —（49問の外） | 231 | 10603 | hard | [Fill](https://yzujudge.com/problems/231) | 1回（最後 2019-03-26） | 答えなし |  |
+| — | —（49問の外） | 229 | 1207 | hard | [AGTC](https://yzujudge.com/problems/229) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0229.cpp) | 編集距離の DP。dp[i][j] = x の先頭 i 文字を y の先頭 j 文字に変える最小回数で、削除・挿入・置き換え（同じ文字なら0）の3通りから最小を取る。 |
+| — | —（49問の外） | 230 | 11747 | hard | [Heavy Cycle Edges](https://yzujudge.com/problems/230) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0230.cpp) | 重さがすべて違うので、Kruskal 法（軽い辺から、輪ができないものだけ採る）で最小全域森を作ると、採らなかった辺がちょうど「ある輪の最も重い辺」になる。それを小さい順に出す。 |
+| — | —（49問の外） | 231 | 10603 | hard | [Fill](https://yzujudge.com/problems/231) | 1回（最後 2019-03-26） | [追加](../answers/YZU-0231.cpp) | 水の合計は一定なので、状態は (1つ目, 2つ目) の量だけ。注いだ量を距離とする Dijkstra 法で全状態の最小の注ぎ量を求め、各量に「その量のジャグがある状態の最小の注ぎ量」を記録する。d から下へ、届く最初の量を答える。 |
 | — | —（49問の外） | 232 | 11636 | easy | [Hello World!](https://yzujudge.com/problems/232) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0232.cpp) | 貼り付けで最大2倍になるので、2^k >= N になる最小の k が答え。 |
 | — | —（49問の外） | 233 | 10550 | medium | [Combination Lock](https://yzujudge.com/problems/233) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0233.cpp) | 時計回りは数字が減る向き。720度（2周）＋最初の数まで時計回り＋360度（1周）＋2番目の数まで反時計回り＋3番目の数まで時計回り。目盛りの差×9度を足す。 |
 | — | —（49問の外） | 235 | 294 | medium | [Divisors](https://yzujudge.com/problems/235) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0235.cpp) | 範囲内の各数を、30000強までの素数で割って素因数分解し、約数の個数 = (指数+1) の積 を求める。最も約数が多い（同数なら小さい）数を選ぶ。 |
-| — | —（49問の外） | 236 | 1262 | hard | [Password](https://yzujudge.com/problems/236) | 1回（最後 2018-12-18） | 答えなし |  |
-| — | —（49問の外） | 237 | 12385 | hard | [Interesting Sequences](https://yzujudge.com/problems/237) | 1回（最後 2018-12-18） | 答えなし |  |
-| — | —（49問の外） | 238 | 12041 | hard | [BFS (Binary Fibonacci String)](https://yzujudge.com/problems/238) | 1回（最後 2018-12-18） | 答えなし |  |
+| — | —（49問の外） | 236 | 1262 | hard | [Password](https://yzujudge.com/problems/236) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0236.cpp) | 列ごとに「両方の表に出る文字」を重複なしで小さい順に並べる。合言葉は各列から1文字ずつなので、全部で（各列の個数の積）通り。K-1 を各列の個数を桁とする数（混合基数）に直せば、K 番目の文字が列ごとに決まる。 |
+| — | —（49問の外） | 237 | 12385 | hard | [Interesting Sequences](https://yzujudge.com/problems/237) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0237.cpp) | 左から見て、前の区切り以降に出た値を set に入れる。同じ値がもう一度出たら、そこで終わる部分を1つ採る（早く終わるものを採るのが最善の貪欲法）。次の部分は今の位置から始めてよいので、set を空にして今の値だけ入れ直す。 |
+| — | —（49問の外） | 238 | 12041 | hard | [BFS (Binary Fibonacci String)](https://yzujudge.com/problems/238) | 1回（最後 2018-12-18） | [追加](../answers/YZU-0238.cpp) | BFS(n) の先頭は BFS(n-2) と同じなので、N が大きいときは偶奇の同じ 46 か 47 に置きかえてよい（長さが 2³¹ を超えるので位置は全部入る）。各位置の文字は「前半 BFS(n-2) か後半 BFS(n-1) か」を長さで判断しながら n を下げて求める。 |
 | — | —（49問の外） | 239 | 12650 | easy | [Dangerous Dive](https://yzujudge.com/problems/239) | 1回（最後 2018-10-02） | [追加](../answers/YZU-0239.cpp) | 帰ってきた人に印をつけ、印のない番号を小さい順に「番号＋空白」で出す。全員戻っていれば * 。 |
-| — | —（49問の外） | 242 | 11157 | hard | [Dynamic Frog](https://yzujudge.com/problems/242) | 1回（最後 2018-10-02） | 答えなし |  |
+| — | —（49問の外） | 242 | 11157 | hard | [Dynamic Frog](https://yzujudge.com/problems/242) | 1回（最後 2018-10-02） | [追加](../answers/YZU-0242.cpp) | 大きい石は何度でも使えるので、そこで区間を区切る。区間の中の小さい石は、行きが1つおき（1,3,5…番目）、帰りが残り（2,4,…番目）を使うのが最善。すると区間の中の跳びは「1つ飛ばした石どうしの距離」になり、その最大が答え。小さい石がない区間は端から端への距離。 |
 | — | —（49問の外） | 243 | 13185 | medium | [DPA Numbers I](https://yzujudge.com/problems/243) | 1回（最後 2018-10-02） | [追加](../answers/YZU-0243.cpp) | 自分以外の約数の和を求めて n と比べる。 |
-| — | —（49問の外） | 244 | 12208 | hard | [How Many Ones Needed?](https://yzujudge.com/problems/244) | 1回（最後 2018-10-02） | 答えなし |  |
-| — | —（49問の外） | 245 | 10364 | hard | [Square](https://yzujudge.com/problems/245) | 1回（最後 2018-10-02） | 答えなし |  |
+| — | —（49問の外） | 244 | 12208 | hard | [How Many Ones Needed?](https://yzujudge.com/problems/244) | 1回（最後 2018-10-02） | [追加](../answers/YZU-0244.cpp) | f(n) = 0〜n の 1 の個数を、ビットごとに数える（k 番目のビットは 2^(k+1) ごとに 2^k 回ずつ 1 になる）。答えは f(b) - f(a-1)。 |
+| — | —（49問の外） | 245 | 10364 | hard | [Square](https://yzujudge.com/problems/245) | 1回（最後 2018-10-02） | [追加](../answers/YZU-0245.cpp) | 合計が4で割り切れ、一番長い棒が1辺以下であることを先に確かめる。使った棒の集合をビットで表し、「この集合を使って、辺を順に埋められるか」の DP（ビット DP）。集合の合計を1辺の長さで割った余りが今の辺の長さで、足して1辺を超えない棒だけ足せる。 |
 | — | —（49問の外） | 246 | 11455 | easy | [Behold My Quadrangle](https://yzujudge.com/problems/246) | 1回（最後 2018-05-29） | [追加](../answers/YZU-0246.cpp) | 4辺を小さい順に並べる。全部同じなら square、a==b かつ c==d なら rectangle、最長辺が他の3辺の和より小さければ quadrangle、それ以外は banana。 |
 | — | —（49問の外） | 247 | 913 | easy | [Joana and the Odd Numbers](https://yzujudge.com/problems/247) | 1回（最後 2018-05-29） | [既存](../answers/CPE26-102.cpp) |  |
 | — | —（49問の外） | 248 | 686 | medium | [Goldbach’s Conjecture (II)](https://yzujudge.com/problems/248) | 1回（最後 2018-05-29） | [追加](../answers/YZU-0248.cpp) | 素数表を作り、p が n/2 以下の素数で n-p も素数となる p を数える（逆順の組は1回だけ数える）。 |
 | — | —（49問の外） | 249 | 514 | medium | [Rails](https://yzujudge.com/problems/249) | 1回（最後 2018-05-29） | [追加](../answers/YZU-0249.cpp) | スタックのシミュレーション。1,2,…と順に積み、出したい番号が先頭に来たら取り出す。最後まで取り出せれば Yes。ブロックごとに空行。 |
-| — | —（49問の外） | 250 | 11908 | hard | [Skyscraper](https://yzujudge.com/problems/250) | 1回（最後 2018-05-29） | 答えなし |  |
+| — | —（49問の外） | 250 | 11908 | hard | [Skyscraper](https://yzujudge.com/problems/250) | 1回（最後 2018-05-29） | [追加](../answers/YZU-0250.cpp) | 区間スケジューリングの重み付き版。注文を終わりの階で並べ、dp[i] = 先頭 i 件で得られる最大の金額。i 件目を採るなら、その開始階より前に終わる最後の注文を二分探索で探して足す。 |
 | — | —（49問の外） | 251 | 12532 | medium | [Interval Product](https://yzujudge.com/problems/251) | 1回（最後 2018-05-29） | [追加](../answers/YZU-0251.cpp) | 積の符号だけが必要なので、0の個数と負の数の個数を Fenwick 木（区間の和を速く求める木）で持つ。区間に0があれば 0、負の数が奇数個なら -、そうでなければ +。 |
 | — | —（49問の外） | 252 | 488 | easy | [Triangle Wave](https://yzujudge.com/problems/252) | 1回（最後 2018-03-27） | [追加](../answers/YZU-0252.cpp) | 1波は 1,22,...,A個のA,...,1。波と波の間、ケースとケースの間に空行を入れ、最後には入れない。 |
-| — | —（49問の外） | 254 | 1730 | hard | [Sum of MSLCM](https://yzujudge.com/problems/254) | 1回（最後 2018-03-27） | 答えなし |  |
-| — | —（49問の外） | 255 | 10004 | hard | [Bicoloring](https://yzujudge.com/problems/255) | 1回（最後 2018-03-27） | 答えなし |  |
-| — | —（49問の外） | 257 | 11085 | hard | [Back to the 8-Queens](https://yzujudge.com/problems/257) | 1回（最後 2018-03-27） | 答えなし |  |
-| — | —（49問の外） | 259 | 10142 | hard | [Australian Voting](https://yzujudge.com/problems/259) | 1回（最後 2017-12-19） | 答えなし |  |
-| — | —（49問の外） | 260 | 12382 | hard | [Grid of Lamps](https://yzujudge.com/problems/260) | 1回（最後 2017-12-19） | 答えなし |  |
-| — | —（49問の外） | 261 | 10074 | hard | [Take the Land](https://yzujudge.com/problems/261) | 1回（最後 2017-12-19） | 答えなし |  |
+| — | —（49問の外） | 254 | 1730 | hard | [Sum of MSLCM](https://yzujudge.com/problems/254) | 1回（最後 2018-03-27） | [追加](../answers/YZU-0254.cpp) | LCM がちょうど N の集合で和が最大なのは N の約数をすべて集めたときなので、MSLCM(N) = 約数の和 σ(N)。σ(1)+…+σ(N) = Σ d·⌊N/d⌋ を、⌊N/d⌋ が同じ値になる d をまとめて O(√N) で計算し、σ(1)=1 を引く。 |
+| — | —（49問の外） | 255 | 10004 | hard | [Bicoloring](https://yzujudge.com/problems/255) | 1回（最後 2018-03-27） | [追加](../answers/YZU-0255.cpp) | 幅優先探索で隣どうしに違う色を塗っていき、同じ色どうしの辺が見つかれば2色では塗れない。 |
+| — | —（49問の外） | 257 | 11085 | hard | [Back to the 8-Queens](https://yzujudge.com/problems/257) | 1回（最後 2018-03-27） | [追加](../answers/YZU-0257.cpp) | 8クイーンの正しい置き方は92通りしかないので、最初にバックトラックで全部作る。入力ごとに、各置き方と行が違う列の数を数え、その最小が答え。 |
+| — | —（49問の外） | 259 | 10142 | hard | [Australian Voting](https://yzujudge.com/problems/259) | 1回（最後 2017-12-19） | [追加](../answers/YZU-0259.cpp) | 書かれたとおりに数える。残っている候補の中で各票の最上位に1票ずつ入れ、過半数がいれば勝ち。残り全員が同数なら全員を出す。そうでなければ最少票の候補を全員外してくり返す。票は空行か入力の終わりまで読む。 |
+| — | —（49問の外） | 260 | 12382 | hard | [Grid of Lamps](https://yzujudge.com/problems/260) | 1回（最後 2017-12-19） | [追加](../answers/YZU-0260.cpp) | 行の下限の大きい順に、各行の灯りを「まだ足りない数が大きい列」から順に置く（列の残りを大きい順に並べたまま保つ工夫つき）。行の下限の合計に、最後まで足りない列の分を1列1個ずつ足したものが答え。 |
+| — | —（49問の外） | 261 | 10074 | hard | [Take the Land](https://yzujudge.com/problems/261) | 1回（最後 2017-12-19） | [追加](../answers/YZU-0261.cpp) | 行ごとに「その行から上へ続く空き地の高さ」を作り、ヒストグラムの最大長方形をスタックで求める（高さが下がったところで、それより高い棒の長方形を確定させる）。 |
 | — | —（49問の外） | 262 | 11743 | easy | [Credit Check](https://yzujudge.com/problems/262) | 1回（最後 2017-09-26） | [既存](../answers/CPE26-083.cpp) |  |
 | — | —（49問の外） | 265 | 696 | medium | [How Many Knights](https://yzujudge.com/problems/265) | 1回（最後 2017-09-26） | [追加](../answers/YZU-0265.cpp) | 1行・1列ならすべて置ける。2行（または2列）なら、4マスごとに2つずつ置ける形（n/4×4 + min(n%4,2)×2）。それ以外は市松模様で (m×n+1)/2。 |
-| — | —（49問の外） | 266 | 11264 | hard | [Coin Collector](https://yzujudge.com/problems/266) | 1回（最後 2017-09-26） | 答えなし |  |
-| — | —（49問の外） | 268 | 12223 | hard | [Moving to Nuremberg](https://yzujudge.com/problems/268) | 1回（最後 2017-09-26） | 答えなし |  |
+| — | —（49問の外） | 266 | 11264 | hard | [Coin Collector](https://yzujudge.com/problems/266) | 1回（最後 2017-09-26） | [追加](../answers/YZU-0266.cpp) | 小さい硬貨から貪欲に選ぶ。今までの合計 sum に C[i] を足しても次の硬貨 C[i+1] より小さければ、C[i] をもらえるので採る。最大の硬貨は必ずもらえるので最後に1を足す。 |
+| — | —（49問の外） | 268 | 12223 | hard | [Moving to Nuremberg](https://yzujudge.com/problems/268) | 1回（最後 2017-09-26） | [追加](../answers/YZU-0268.cpp) | 木の全方位 DP。駅1を根にして、部分木の訪問回数の合計と、根に住んだときの費用を求める。辺 (親→子, 時間 t) で住む駅を子へ移すと、費用は t×(全体 − 子の部分木×2) だけ変わる。往復なので最後に2倍する。再帰の深さを避けるため、探索は順番の配列で行う。 |
 | — | —（49問の外） | 269 | 1225 | easy | [Digit Counting](https://yzujudge.com/problems/269) | 1回（最後 2017-05-23） | [既存](../answers/CPE26-093.cpp) |  |
 | — | —（49問の外） | 270 | 12195 | easy | [Jingle Composing](https://yzujudge.com/problems/270) | 1回（最後 2017-05-23） | 答えなし |  |
 | — | —（49問の外） | 272 | 1200 | medium | [A DP Problem](https://yzujudge.com/problems/272) | 1回（最後 2017-05-23） | [追加](../answers/YZU-0272.cpp) | 式を左辺・右辺に分け、x の係数 a と定数 b をそれぞれ求める。(a左-a右)x = (b右-b左)。係数が0なら、定数も0で IDENTITY、そうでなければ IMPOSSIBLE。それ以外は割り算を切り捨て（負でも正しく）で出す。 |
-| — | —（49問の外） | 273 | 12797 | hard | [Letters](https://yzujudge.com/problems/273) | 1回（最後 2017-05-23） | 答えなし |  |
-| — | —（49問の外） | 274 | 1208 | hard | [Oreon](https://yzujudge.com/problems/274) | 1回（最後 2017-05-23） | 答えなし |  |
-| — | —（49問の外） | 275 | 1513 | hard | [Movie collection](https://yzujudge.com/problems/275) | 1回（最後 2017-05-23） | 答えなし |  |
+| — | —（49問の外） | 273 | 12797 | hard | [Letters](https://yzujudge.com/problems/273) | 1回（最後 2017-05-23） | [追加](../answers/YZU-0273.cpp) | 文字は a〜j の10種類だけなので、「各文字を小文字だけ通すか大文字だけ通すか」の 2¹⁰ = 1024 通りをすべて試す。それぞれで通ってよいマスだけの幅優先探索をして、最短の長さ（マスの数）の最小を取る。 |
+| — | —（49問の外） | 274 | 1208 | hard | [Oreon](https://yzujudge.com/problems/274) | 1回（最後 2017-05-23） | [追加](../answers/YZU-0274.cpp) | 最小全域木（Kruskal 法）。トンネルを（人数, 前の都市, 後の都市）の順に並べ、輪ができないものだけ採る。採った順がそのまま出力の順（人数が小さい順、同じならアルファベット順）になる。カンマは空白に置きかえて読む。 |
+| — | —（49問の外） | 275 | 1513 | hard | [Movie collection](https://yzujudge.com/problems/275) | 1回（最後 2017-05-23） | [追加](../answers/YZU-0275.cpp) | 位置を数直線で表す。最初は映画 i を位置 m+i に置き、上から順の位置ほど小さくする。見た映画は空いている位置 m, m-1, … の小さい方へ移す。上にある本数は「その位置より前にある映画の数」なので、BIT（区間の個数を速く数える木）で数える。 |
 | — | —（49問の外） | 276 | 482 | medium | [Permutation Arrays](https://yzujudge.com/problems/276) | 1回（最後 2017-03-28） | [追加](../answers/YZU-0276.cpp) | 並べ方の配列 p の i 番目の位置 p[i] に、i 番目の入力文字列をそのまま置く（数値にせず文字列のまま扱う）。空行でケースが分かれるので、空でない行を順に読む。 |
 | — | —（49問の外） | 278 | 496 | medium | [Simply Subsets](https://yzujudge.com/problems/278) | 1回（最後 2017-03-28） | [既存](../answers/CPE26-133.cpp) |  |
 | — | —（49問の外） | 279 | 993 | medium | [Product of Digits](https://yzujudge.com/problems/279) | 1回（最後 2017-03-28） | [既存](../answers/CPE26-053.cpp) |  |
-| — | —（49問の外） | 280 | 11067 | hard | [Little Red Riding Hood](https://yzujudge.com/problems/280) | 1回（最後 2017-03-28） | 答えなし |  |
-| — | —（49問の外） | 281 | 122 | hard | [Trees on the level](https://yzujudge.com/problems/281) | 1回（最後 2017-03-28） | 答えなし |  |
-| — | —（49問の外） | 282 | 1650 | hard | [Number String](https://yzujudge.com/problems/282) | 1回（最後 2017-03-28） | 答えなし |  |
+| — | —（49問の外） | 280 | 11067 | hard | [Little Red Riding Hood](https://yzujudge.com/problems/280) | 1回（最後 2017-03-28） | [追加](../answers/YZU-0280.cpp) | 格子の DP。ways[x][y] = (0,0) から (x,y) までの道の数で、左と下から足す。オオカミのいる交差点は 0 にする。出力は数が 0・1・それ以外で文を変える。 |
+| — | —（49問の外） | 281 | 122 | hard | [Trees on the level](https://yzujudge.com/problems/281) | 1回（最後 2017-03-28） | [追加](../answers/YZU-0281.cpp) | 道順の文字列 → 値 を map に入れる。同じ道順が2回出たら不完全。各節点について、道順を1文字ずつ短くした親がすべてあるか確かめる。出す順は「道順の長さ、同じ長さなら文字列の順（L が R より前）」で並べればよい。 |
+| — | —（49問の外） | 282 | 1650 | hard | [Number String](https://yzujudge.com/problems/282) | 1回（最後 2017-03-28） | [追加](../answers/YZU-0282.cpp) | dp[i][j] = 先頭 i+1 個を並べ、最後の数がその中で小さい方から j 番目（0 始まり）になる並べ方の数。次が I なら前の順位が j より小さいものの合計、D なら j 以上のものの合計になるので、累積和で O(n²)。 |
 | — | —（49問の外） | 283 | 11364 | easy | [Parking](https://yzujudge.com/problems/283) | 1回（最後 2016-12-20） | [追加](../answers/YZU-0283.cpp) | 駐車位置は店の最小位置と最大位置の間のどこでもよく、歩く距離は (最大-最小)×2。 |
 | — | —（49問の外） | 284 | 865 | medium | [Substitution Cypher](https://yzujudge.com/problems/284) | 1回（最後 2016-12-20） | [追加](../answers/YZU-0284.cpp) | 平文の文字から暗号文字への表を作り、本文の各文字を置き換える（表にない文字はそのまま）。空行でケースが分かれる。出力は、暗号用のアルファベット、平文のアルファベット、暗号化した本文の順。 |
 | — | —（49問の外） | 285 | 1644 | medium | [Prime Gap](https://yzujudge.com/problems/285) | 1回（最後 2016-12-20） | [追加](../answers/YZU-0285.cpp) | 129万台までの素数表を作る。k が素数なら0。そうでなければ k より小さい最大の素数と大きい最小の素数の差が答え。 |
-| — | —（49問の外） | 286 | 10066 | hard | [The Twin Towers](https://yzujudge.com/problems/286) | 1回（最後 2016-12-20） | 答えなし |  |
-| — | —（49問の外） | 287 | 11401 | hard | [Triangle Counting](https://yzujudge.com/problems/287) | 1回（最後 2016-12-20） | 答えなし |  |
+| — | —（49問の外） | 286 | 10066 | hard | [The Twin Towers](https://yzujudge.com/problems/286) | 1回（最後 2016-12-20） | [追加](../answers/YZU-0286.cpp) | 両方の塔から順番を保って残す最長の共通部分なので、最長共通部分列（LCS）の DP。 |
+| — | —（49問の外） | 287 | 11401 | hard | [Triangle Counting](https://yzujudge.com/problems/287) | 1回（最後 2016-12-20） | [追加](../answers/YZU-0287.cpp) | 一番長い棒を c に決めると、残り2本 a<b<c で a+b>c となる組は、b を c/2 より大きく選び a を c-b より大きく b より小さく選ぶので、Σ(2b-c-1) 通り。これを等差数列の和で計算して、c=3〜100万の累積和を前もって作る。 |
 | — | —（49問の外） | 288 | 11192 | easy | [Group Reverse](https://yzujudge.com/problems/288) | 1回（最後 2016-10-04） | [追加](../answers/YZU-0288.cpp) | 文字列を G 等分し、各グループをその場で逆順にする。 |
 | — | —（49問の外） | 289 | 1587 | medium | [Box](https://yzujudge.com/problems/289) | 1回（最後 2016-10-04） | [追加](../answers/YZU-0289.cpp) | 各板を (小, 大) に直して並べ替える。同じ板が2枚ずつ3組あり、3組の寸法が (a,b)、(a,c)、(b,c) の形になっていれば箱を作れる。 |
-| — | —（49問の外） | 290 | 11344 | hard | [The Huge One](https://yzujudge.com/problems/290) | 1回（最後 2016-10-04） | 答えなし |  |
-| — | —（49問の外） | 291 | 12694 | hard | [Meeting Room Arrangement](https://yzujudge.com/problems/291) | 1回（最後 2016-10-04） | 答えなし |  |
-| — | —（49問の外） | 292 | 439 | hard | [Knight Moves](https://yzujudge.com/problems/292) | 1回（最後 2016-10-04） | 答えなし |  |
+| — | —（49問の外） | 290 | 11344 | hard | [The Huge One](https://yzujudge.com/problems/290) | 1回（最後 2016-10-04） | [追加](../answers/YZU-0290.cpp) | M は大きいので文字列のまま、上の桁から「余り×10+桁」で各数の余りを求める。集合のどれかで割り切れなければ Simple。 |
+| — | —（49問の外） | 291 | 12694 | hard | [Meeting Room Arrangement](https://yzujudge.com/problems/291) | 1回（最後 2016-10-04） | [追加](../answers/YZU-0291.cpp) | 終わる時刻の早い順に並べ、前に選んだ予定の終わり以降に始まるものを選んでいく（区間スケジューリングの貪欲法）。 |
+| — | —（49問の外） | 292 | 439 | hard | [Knight Moves](https://yzujudge.com/problems/292) | 1回（最後 2016-10-04） | [追加](../answers/YZU-0292.cpp) | 盤の64マスを点とみて、出発点からナイトの8方向へ幅優先探索し、着いたときの手数を出す。 |
 | — | —（49問の外） | 293 | 11942 | easy | [Lumberjack Sequencing](https://yzujudge.com/problems/293) | 1回（最後 2016-05-24） | [既存](../answers/CPE26-123.cpp) |  |
 | — | —（49問の外） | 294 | 499 | medium | [What's The Frequency, Kenneth?](https://yzujudge.com/problems/294) | 1回（最後 2016-05-24） | [追加](../answers/YZU-0294.cpp) | 行ごとに英字の出現回数を数え（大文字小文字は別）、最大の回数の文字を ASCII 順（大文字→小文字）に並べて、スペースと回数を出す。 |
 | — | —（49問の外） | 296 | 10200 | medium | [Prime Time](https://yzujudge.com/problems/296) | 1回（最後 2016-05-24） | [追加](../answers/YZU-0296.cpp) | n=0〜10000 について n²+n+41 が素数か（割り算で調べる）を前もって求め、累積和で範囲内の素数の割合を出す。 |
 | — | —（49問の外） | 297 | 11995 | medium | [I Can Guess the Data Structure!](https://yzujudge.com/problems/297) | 1回（最後 2016-05-24） | [追加](../answers/YZU-0297.cpp) | stack・queue・priority_queue を同時にシミュレーションする。取り出しで先頭が x でなければ（空のときも）その構造は不可能。残った構造の数で答えを決める。 |
-| — | —（49問の外） | 298 | 10025 | hard | [The ? 1 ? 2 ? ... ? n = k problem](https://yzujudge.com/problems/298) | 1回（最後 2016-05-24） | 答えなし |  |
-| — | —（49問の外） | 299 | 11472 | hard | [Beautiful Numbers](https://yzujudge.com/problems/299) | 1回（最後 2016-05-24） | 答えなし |  |
+| — | —（49問の外） | 298 | 10025 | hard | [The ? 1 ? 2 ? ... ? n = k problem](https://yzujudge.com/problems/298) | 1回（最後 2016-05-24） | [追加](../answers/YZU-0298.cpp) | 全部 + のときの合計 S = n(n+1)/2 から、数 x の符号を − にすると 2x 減る。だから S ≥ |k| で、S − |k| が偶数になる最小の n が答え（どんな偶数の差も 1〜n の和の2倍で作れる）。k = 0 でも n は1以上なので同じ式で探す。 |
+| — | —（49問の外） | 299 | 11472 | hard | [Beautiful Numbers](https://yzujudge.com/problems/299) | 1回（最後 2016-05-24） | [追加](../answers/YZU-0299.cpp) | dp[最後の桁][使った桁の集合] を桁数ごとに更新する（ビット DP）。1桁目は 1〜N-1（先頭の0は不可）、次の桁は ±1。各桁数で集合が全部そろった数を足していく。 |
 | — | —（49問の外） | 300 | 11764 | easy | [Jumping Mario](https://yzujudge.com/problems/300) | 1回（最後 2016-03-22） | [追加](../answers/YZU-0300.cpp) | 隣の壁と高さを比べ、高くなれば high、低くなれば low を数える。 |
 | — | —（49問の外） | 301 | 10082 | easy | [WERTYU](https://yzujudge.com/problems/301) | 1回（最後 2016-03-22） | [追加](../answers/YZU-0301.cpp) | キーボードの並びを文字列にして、各文字の1つ左の文字に置き換える。空白はそのまま。 |
 | — | —（49問の外） | 304 | 10106 | medium | [Product](https://yzujudge.com/problems/304) | 1回（最後 2016-03-22） | [追加](../answers/YZU-0304.cpp) | 桁ごとの筆算。数字を逆順の配列にして、a[i]×b[j] を i+j 桁目に足し込み、最後に繰り上げる。先頭の0は消す。 |
-| — | —（49問の外） | 305 | 10026 | hard | [Shoemaker's Problem](https://yzujudge.com/problems/305) | 1回（最後 2016-03-22） | 答えなし |  |
-| — | —（49問の外） | 306 | 10032 | hard | [Tug of War](https://yzujudge.com/problems/306) | 1回（最後 2016-03-22） | 答えなし |  |
+| — | —（49問の外） | 305 | 10026 | hard | [Shoemaker's Problem](https://yzujudge.com/problems/305) | 1回（最後 2016-03-22） | [追加](../answers/YZU-0305.cpp) | 隣どうしの2つの仕事 i, j を入れ替えて比べると、T_i·S_j < T_j·S_i なら i を先にする方が罰金が少ない。この順で並べ、同じなら番号の小さい方を先にする（安定ソート）。 |
+| — | —（49問の外） | 306 | 10032 | hard | [Tug of War](https://yzujudge.com/problems/306) | 1回（最後 2016-03-22） | [追加](../answers/YZU-0306.cpp) | reach[c] = 「c 人で作れる重さの合計」の集合を bitset で持つ部分和 DP（1人ずつ、c の大きい方から reach[c+1] |= reach[c] << w）。n/2 人で作れる合計のうち、全体の半分に最も近いものを選ぶ。 |
 | — | —（49問の外） | 307 | 10487 | medium | [Closest Sums](https://yzujudge.com/problems/307) | 1回（最後 2015-12-22） | [追加](../answers/YZU-0307.cpp) | 異なる位置の2つの和をすべて作って並べ替える（最大約50万個）。質問ごとに二分探索で、いちばん近い和を選ぶ。 |
-| — | —（49問の外） | 308 | 10382 | hard | [Watering Grass](https://yzujudge.com/problems/308) | 1回（最後 2015-12-22） | 答えなし |  |
-| — | —（49問の外） | 309 | 748 | hard | [Exponentiation](https://yzujudge.com/problems/309) | 1回（最後 2015-12-22） | 答えなし |  |
+| — | —（49問の外） | 308 | 10382 | hard | [Watering Grass](https://yzujudge.com/problems/308) | 1回（最後 2015-12-22） | [追加](../answers/YZU-0308.cpp) | 幅全体をぬらすには、半径 r の円が帯の上下の端に届く範囲 [x − d, x + d]（d = √(r² − (w/2)²)、r ≤ w/2 なら使えない）だけが有効。区間で 0〜l を覆う最少個数の貪欲法：今覆えている右端より左から始まる区間の中で、最も右まで届くものを選ぶ。 |
+| — | —（49問の外） | 309 | 748 | hard | [Exponentiation](https://yzujudge.com/problems/309) | 1回（最後 2015-12-22） | [追加](../answers/YZU-0309.cpp) | 小数点を取って整数（大きな数）として n 回かけ算し、小数点以下の桁数は「元の小数の桁数 × n」。最後に小数点を入れ、整数部の先頭の0と小数部の末尾の0を消し、小数部がなくなれば小数点も書かない。 |
 | — | —（49問の外） | 310 | 10533 | medium | [Digit Primes](https://yzujudge.com/problems/310) | 1回（最後 2015-12-22） | [追加](../answers/YZU-0310.cpp) | 100万未満の素数表を作り、「素数で、かつ桁の和も素数」の累積個数を前もって数える。範囲の答えは累積の差。入出力は scanf/printf で速く。 |
-| — | —（49問の外） | 311 | 11003 | hard | [Boxes](https://yzujudge.com/problems/311) | 1回（最後 2015-12-22） | 答えなし |  |
+| — | —（49問の外） | 311 | 11003 | hard | [Boxes](https://yzujudge.com/problems/311) | 1回（最後 2015-12-22） | [追加](../answers/YZU-0311.cpp) | 上に来るのは番号の大きい箱なので、N から 1 の順に「今の山の下に入れるか」を考える 0/1 ナップサック。dp[w] = 合計の重さが w の山の最大の箱数。箱 i は上の重さ w が耐荷重以下のときだけ下に入れられ、重さは w + 重さ i になる。 |
 | — | —（49問の外） | 312 | 455 | medium | [Periodic Strings](https://yzujudge.com/problems/312) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0312.cpp) | 文字列の長さの約数 k を小さい順に試し、先頭 k 文字をくり返したものが元の文字列になる最初の k が最小の周期。答えとの間に空行。 |
 | — | —（49問の外） | 314 | 11389 | medium | [The Bus Driver Problem](https://yzujudge.com/problems/314) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0314.cpp) | 朝を短い順、夜を長い順に並べて足し合わせる（長いものと短いものを組ませると偏りが減る）。d を超えた分に r をかけて合計する。 |
-| — | —（49問の外） | 315 | 967 | hard | [Circular](https://yzujudge.com/problems/315) | 1回（最後 2015-10-06） | 答えなし |  |
-| — | —（49問の外） | 316 | 378 | hard | [Intersecting Lines](https://yzujudge.com/problems/316) | 1回（最後 2015-10-06） | 答えなし |  |
-| — | —（49問の外） | 317 | 1632 | hard | [Alibaba](https://yzujudge.com/problems/317) | 1回（最後 2015-10-06） | 答えなし |  |
-| — | —（49問の外） | 318 | 240 | hard | [Variable Radix Huffman Encoding](https://yzujudge.com/problems/318) | 1回（最後 2015-10-06） | 答えなし |  |
+| — | —（49問の外） | 315 | 967 | hard | [Circular](https://yzujudge.com/problems/315) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0315.cpp) | 100万までふるいで素数を出し、各数を回転させた数がすべて素数かを調べて、循環素数の個数の累積和を作る。区間の個数は累積和の差。 |
+| — | —（49問の外） | 316 | 378 | hard | [Intersecting Lines](https://yzujudge.com/problems/316) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0316.cpp) | 外積で判定する。2本の方向の外積が0なら平行で、さらに3点目が1本目の上にあれば同じ直線（LINE）、なければ NONE。それ以外は連立方程式（クラメルの公式）で交点を出す。-0.00 と出ないように、ほぼ0の値は0にそろえる。 |
+| — | —（49問の外） | 317 | 1632 | hard | [Alibaba](https://yzujudge.com/problems/317) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0317.cpp) | 拾った宝は必ず連続した区間になり、今いるのはその左端か右端。区間 DP：d[i][0/1] = 区間 [i, i+len-1] を拾い終えて左端／右端にいる最短時刻。長さを1ずつ伸ばし、締切に間に合わない（時刻が締切以上）ものは不可にする。メモリを抑えるため長さごとに配列を使い回す。 |
+| — | —（49問の外） | 318 | 240 | hard | [Variable Radix Huffman Encoding](https://yzujudge.com/problems/318) | 1回（最後 2015-10-06） | [追加](../answers/YZU-0318.cpp) | 書かれた手順どおりに作る。足りない分だけ頻度0の文字を後ろに足し（(個数-1) が (R-1) で割り切れるまで）、毎回（頻度, 一番前の文字）の小さい順に R 個取り出して、その順に数字 0〜R-1 を各グループの全文字の符号の先頭に付けて1つにまとめる。平均の長さ = Σ(頻度×符号の長さ) / Σ頻度。 |
 | — | —（49問の外） | 319 | 1585 | easy | [Score](https://yzujudge.com/problems/319) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0319.cpp) | O が続く間は連続数を1ずつ増やして足し、X が出たら連続数を0に戻す。 |
 | — | —（49問の外） | 320 | 10474 | easy | [Where is the marble](https://yzujudge.com/problems/320) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0320.cpp) | 大きさ順に並べ替え、lower_bound で最初に見つかる位置（1始まり）を求める。 |
-| — | —（49問の外） | 321 | 540 | hard | [Team Queue](https://yzujudge.com/problems/321) | 1回（最後 2015-05-26） | 答えなし |  |
-| — | —（49問の外） | 322 | 536 | hard | [Tree Recovery](https://yzujudge.com/problems/322) | 1回（最後 2015-05-26） | 答えなし |  |
-| — | —（49問の外） | 323 | 10369 | hard | [Arctic Network](https://yzujudge.com/problems/323) | 1回（最後 2015-05-26） | 答えなし |  |
-| — | —（49問の外） | 324 | 714 | hard | [Copying Books](https://yzujudge.com/problems/324) | 1回（最後 2015-05-26） | 答えなし |  |
+| — | —（49問の外） | 321 | 540 | hard | [Team Queue](https://yzujudge.com/problems/321) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0321.cpp) | チームごとの待ち行列と、「どのチームが並んでいるか」の行列を持つ。入るとき自分のチームの行列が空なら、チームの行列の後ろにチームを足す。出るときは先頭のチームの行列から出し、空になったらそのチームを外す。 |
+| — | —（49問の外） | 322 | 536 | hard | [Tree Recovery](https://yzujudge.com/problems/322) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0322.cpp) | 先行順の先頭が根。中間順でその根の位置を探すと、左が左の部分木、右が右の部分木になる。再帰で左・右・根の順に書き出せば後行順。 |
+| — | —（49問の外） | 323 | 10369 | hard | [Arctic Network](https://yzujudge.com/problems/323) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0323.cpp) | 最小全域木（Prim 法）を作り、その辺を長さ順に並べる。衛星を S 個置くと、最も長い S-1 本の辺の代わりになるので、残りの最長の辺（小さい方から P-S 番目）が答え。 |
+| — | —（49問の外） | 324 | 714 | hard | [Copying Books](https://yzujudge.com/problems/324) | 1回（最後 2015-05-26） | [追加](../answers/YZU-0324.cpp) | 「一番多い組のページ数の上限」を二分探索で最小にする（上限 X で k 組以内に分けられるかは貪欲に確かめる）。前の組をなるべく少なくするため、区切りは後ろから「X を超えない範囲でできるだけ多く」取り、残りの本の数が残りの組数より少なくならないように置く。 |
 | — | —（49問の外） | 325 | 591 | easy | [Box of Bricks](https://yzujudge.com/problems/325) | 1回（最後 2015-03-24） | [追加](../answers/YZU-0325.cpp) | 平均より高い山の「超過分」の合計が、最小の移動回数。 |
 | — | —（49問の外） | 327 | 409 | medium | [Excuses, Excuses!](https://yzujudge.com/problems/327) | 1回（最後 2015-03-24） | [追加](../answers/YZU-0327.cpp) | 言い訳を英字の連続（単語）に分けて小文字にし、キーワードと同じ単語の数を数える。最大の数の言い訳を、入力の順にそのまま出す。セットの最後に空行。 |
-| — | —（49問の外） | 328 | 11538 | hard | [Chess Queen](https://yzujudge.com/problems/328) | 1回（最後 2015-03-24） | 答えなし |  |
-| — | —（49問の外） | 329 | 534 | hard | [Frogger](https://yzujudge.com/problems/329) | 1回（最後 2015-03-24） | 答えなし |  |
+| — | —（49問の外） | 328 | 11538 | hard | [Chess Queen](https://yzujudge.com/problems/328) | 1回（最後 2015-03-24） | [追加](../answers/YZU-0328.cpp) | 同じ行：M·N·(N−1)、同じ列：N·M·(M−1)。斜めは、n = min, m = max として、長さ i の斜めの線が両向きに 2 本ずつ（i = 1〜n−1）と、長さ n の線が (m−n+1) 本ずつあるので、2·(2·Σ i(i−1) + (m−n+1)·n(n−1))。Σ i(i−1) は公式 (n−1)n(n−2)/3 で計算する。 |
+| — | —（49問の外） | 329 | 534 | hard | [Frogger](https://yzujudge.com/problems/329) | 1回（最後 2015-03-24） | [追加](../answers/YZU-0329.cpp) | 「道の中の一番長い跳び」を最小にする。Floyd–Warshall の足し算を「max を取って min を残す」に変えて、石1から石2への値を出す。 |
 | — | —（49問の外） | 330 | 242 | hard | [Stamps and Envelope Size](https://yzujudge.com/problems/330) | 1回（最後 2015-03-24） | 答えなし |  |
-| — | —（49問の外） | 331 | 302 | hard | [John's trip](https://yzujudge.com/problems/331) | 1回（最後 2015-03-24） | 答えなし |  |
+| — | —（49問の外） | 331 | 302 | hard | [John's trip](https://yzujudge.com/problems/331) | 1回（最後 2015-03-24） | [追加](../answers/YZU-0331.cpp) | オイラー閉路（全部の道をちょうど1回通って戻る道）。全交差点の道の数が偶数で、道がすべてつながっていることを確かめる。辞書順最小にするため、各交差点で番号の小さい道から深さ優先でたどり、戻るときに道を積む（Hierholzer 法）。積んだ順の逆が答え。 |
 | — | —（49問の外） | 333 | 11054 | medium | [Wine trading in Gergovia](https://yzujudge.com/problems/333) | 1回（最後 2014-12-23） | [追加](../answers/YZU-0333.cpp) | 左から順に「ここまでの差引」（累積和）を取り、その絶対値を足す。隣の家への1本の運搬ごとに1の仕事がかかるので、境目ごとの通過本数の合計が答え。long long。 |
-| — | —（49問の外） | 335 | 337 | hard | [Interpreting Control Sequence](https://yzujudge.com/problems/335) | 1回（最後 2014-12-23） | 答えなし |  |
-| — | —（49問の外） | 336 | 397 | hard | [Equation Elation](https://yzujudge.com/problems/336) | 1回（最後 2014-12-23） | 答えなし |  |
-| — | —（49問の外） | 337 | 798 | hard | [Tile Puzzle](https://yzujudge.com/problems/337) | 1回（最後 2014-12-23） | 答えなし |  |
-| — | —（49問の外） | 338 | 820 | hard | [Internet Bandwidth](https://yzujudge.com/problems/338) | 1回（最後 2014-12-23） | 答えなし |  |
+| — | —（49問の外） | 335 | 337 | hard | [Interpreting Control Sequence](https://yzujudge.com/problems/335) | 1回（最後 2014-12-23） | [追加](../answers/YZU-0335.cpp) | 書かれた規則どおりに 10×10 の画面を動かす。N 行をつないで1文字ずつ読み、^ のときは次の文字で命令を決める（数字なら次の数字と合わせて移動）。普通の文字は、挿入モードならその行のカーソルから右を1つずらしてから書き、右に動けるなら動く。 |
+| — | —（49問の外） | 336 | 397 | hard | [Equation Elation](https://yzujudge.com/problems/336) | 1回（最後 2014-12-23） | [追加](../answers/YZU-0336.cpp) | 式を「数」と「演算子」の列に分ける（演算子の直後や先頭の + − は数の符号）。掛け算・割り算を左から1つずつ計算して列を縮め、そのたびに式を出す。次に足し算・引き算も同じように1つずつ行う。 |
+| — | —（49問の外） | 337 | 798 | hard | [Tile Puzzle](https://yzujudge.com/problems/337) | 1回（最後 2014-12-23） | [追加](../answers/YZU-0337.cpp) | 左上から順に「まだ埋まっていない最初のマス」を探し、そこを左上の角として置けるタイルのグループを1つずつ試すバックトラック。同じグループのタイルは区別しないので、選ぶのはグループだけ。全部埋まったら1通りと数える。問題文は「回転しない」と書いているが、例の 11 と 56 は縦横を入れ替えて置ける場合にだけ合うので、正方形でないタイルは両方の向きを試す。 |
+| — | —（49問の外） | 338 | 820 | hard | [Internet Bandwidth](https://yzujudge.com/problems/338) | 1回（最後 2014-12-23） | [追加](../answers/YZU-0338.cpp) | 最大流（Edmonds–Karp 法：幅優先探索で増やせる道を見つけて流す、をくり返す）。両方向で合計の帯域なので、無向の辺は両向きに同じ容量を足す。同じ組の辺は容量を足し合わせる。 |
 | — | —（49問の外） | 339 | 579 | easy | [ClockHands](https://yzujudge.com/problems/339) | 1回（最後 2014-09-23） | [追加](../answers/YZU-0339.cpp) | 時針は 30度×時 + 0.5度×分、分針は 6度×分。差の絶対値が180を超えたら360から引く。 |
 | — | —（49問の外） | 340 | 630 | medium | [Anagrams (II)](https://yzujudge.com/problems/340) | 1回（最後 2014-09-23） | [追加](../answers/YZU-0340.cpp) | 文字を並べ替えた形（ソートした文字列）が同じなら anagram。辞書の順に番号を付けて出す。ケースは最初の数、辞書の語、END までの検索語の順。先に必ず「Anagrams for: 語」を出し、1つもなければ続けて「No anagrams for: 語」を出す（サンプルに合わせた）。ケースの間に空行。 |
 | — | —（49問の外） | 341 | 10763 | medium | [Foreign Exchange](https://yzujudge.com/problems/341) | 1回（最後 2014-09-23） | [追加](../answers/YZU-0341.cpp) | (a→b) を +1、(b→a) を -1 として、(小さい方, 大きい方) ごとに合計する。全部0なら YES。 |
-| — | —（49問の外） | 342 | 10407 | hard | [Simple division](https://yzujudge.com/problems/342) | 1回（最後 2014-09-23） | 答えなし |  |
-| — | —（49問の外） | 343 | 501 | hard | [Black Box](https://yzujudge.com/problems/343) | 1回（最後 2014-09-23） | 答えなし |  |
+| — | —（49問の外） | 342 | 10407 | hard | [Simple division](https://yzujudge.com/problems/342) | 1回（最後 2014-09-23） | [追加](../answers/YZU-0342.cpp) | どれも同じ余りになる d は、隣どうしの差をすべて割り切る数。だから差の絶対値の最大公約数が答え。 |
+| — | —（49問の外） | 343 | 501 | hard | [Black Box](https://yzujudge.com/problems/343) | 1回（最後 2014-09-23） | [追加](../answers/YZU-0343.cpp) | ヒープを2つ使う。「小さい方から i-1 個」を最大ヒープ、残りを最小ヒープに入れておく。足すたびに数を最大ヒープへ入れ、その最大を最小ヒープへ移す。GET では最小ヒープの先頭が i 番目に小さい数なので答え、それを最大ヒープへ移す。 |
 | — | —（49問の外） | 344 | 753 | hard | [A Plug for UNIX](https://yzujudge.com/problems/344) | 1回（最後 2014-09-23） | 答えなし |  |
 | — | —（49問の外） | 346 | 141 | medium | [The Spot Game](https://yzujudge.com/problems/346) | 1回（最後 2014-05-27） | [追加](../answers/YZU-0346.cpp) | 手ごとに盤面を書き換え、盤面を90度ずつ回した4つの形のどれかが過去の盤面（回さない形）に出ていたら、その手の人の負け。最初の空の盤面は数えない。2N手はすべて読む。 |
 | — | —（49問の外） | 347 | 105 | medium | [The Skyline Problem](https://yzujudge.com/problems/347) | 1回（最後 2014-05-27） | [追加](../answers/YZU-0347.cpp) | x 座標ごとの高さを配列に入れる（ビルがある所は最大の高さに）。左から見て高さが変わる所だけ「x 高さ」を出す。最後は高さ0になる。 |
 | — | —（49問の外） | 348 | 516 | hard | [Prime Land](https://yzujudge.com/problems/348) | 1回（最後 2014-05-27） | [既存](../answers/CPE26-054.cpp) |  |
-| — | —（49問の外） | 349 | 10099 | hard | [The Tourist Guide](https://yzujudge.com/problems/349) | 1回（最後 2014-05-27） | 答えなし |  |
+| — | —（49問の外） | 349 | 10099 | hard | [The Tourist Guide](https://yzujudge.com/problems/349) | 1回（最後 2014-05-27） | [追加](../answers/YZU-0349.cpp) | 1回に運べる人数は「道の中で一番少ないバスの定員」で決まるので、それを最大にする道を Floyd–Warshall の max-min 版で求める。案内人が1席使うので1回に運べる客は (定員−1) 人、回数は T ÷ (定員−1) の切り上げ。 |
 | — | —（49問の外） | 350 | 401 | medium | [Palindromes](https://yzujudge.com/problems/350) | 1回（最後 2014-03-25） | [追加](../answers/YZU-0350.cpp) | 回文は「逆から読んでも同じ」。鏡文字は、各文字を鏡像の文字に直して逆から読んだものが元と同じ（鏡像がない文字があればだめ）。両方の判定で4通りに分ける。出力は文字列の後ろに説明と空行。 |
 | — | —（49問の外） | 351 | 11040 | medium | [Add bricks in the wall](https://yzujudge.com/problems/351) | 1回（最後 2014-03-25） | [追加](../answers/YZU-0351.cpp) | 壁の上の段を使って決める。奇数段 r の真ん中の値は、2段上の値 = 左 + 2×真ん中 + 右 の関係から (上 - 左 - 右)/2。そのあと偶数段は下の段の隣同士の和で埋める。上の段から順に埋める。 |
-| — | —（49問の外） | 352 | 11094 | hard | [Continents](https://yzujudge.com/problems/352) | 1回（最後 2014-03-25） | 答えなし |  |
-| — | —（49問の外） | 353 | 929 | hard | [Number Maze](https://yzujudge.com/problems/353) | 1回（最後 2014-03-25） | 答えなし |  |
-| — | —（49問の外） | 354 | 315 | hard | [Network](https://yzujudge.com/problems/354) | 1回（最後 2014-03-25） | 答えなし |  |
+| — | —（49問の外） | 352 | 11094 | hard | [Continents](https://yzujudge.com/problems/352) | 1回（最後 2014-03-25） | [追加](../answers/YZU-0352.cpp) | 王のいるマスの文字が陸。王の大陸を先に塗りつぶしてから、残りの陸を左右がつながる（列は N で割った余り）として幅優先探索で塗り、一番大きい大陸の大きさを出す。 |
+| — | —（49問の外） | 353 | 929 | hard | [Number Maze](https://yzujudge.com/problems/353) | 1回（最後 2014-03-25） | [追加](../answers/YZU-0353.cpp) | マスを点、入る費用を辺の重さとみた Dijkstra 法。費用は 0〜9 と小さいので、優先度つきキューで十分速い。スタートのマスの数字も最初に足す。入力が大きいので scanf で読む。 |
+| — | —（49問の外） | 354 | 315 | hard | [Network](https://yzujudge.com/problems/354) | 1回（最後 2014-03-25） | [追加](../answers/YZU-0354.cpp) | 関節点（そこを消すとグラフが切れる点）を数える。深さ優先探索で各点に訪問順 ord と「子孫から裏道で戻れる最も早い訪問順」low を付け、根なら子が2つ以上、根以外なら low[子] ≥ ord[自分] となる子があれば関節点。 |
 | — | —（49問の外） | 355 | 12602 | easy | [Nice Licence Plates](https://yzujudge.com/problems/355) | 1回（最後 2013-12-17） | [追加](../answers/YZU-0355.cpp) | 文字部分を26進数、数字部分を10進数に直し、差の絶対値が100以下なら nice。 |
 | — | —（49問の外） | 357 | 11917 | medium | [Do Your Own Homework!](https://yzujudge.com/problems/357) | 1回（最後 2013-12-17） | [追加](../answers/YZU-0357.cpp) | 科目ごとの日数を map に入れる。科目を知らなければ Do your own homework!、日数 <= D なら Yesss、<= D+5 なら Late、それ以外は Do your own homework!。 |
-| — | —（49問の外） | 358 | 10666 | hard | [The Eurocup is Here!](https://yzujudge.com/problems/358) | 1回（最後 2013-12-17） | 答えなし |  |
-| — | —（49問の外） | 359 | 657 | hard | [The Die is Cast](https://yzujudge.com/problems/359) | 1回（最後 2013-12-17） | 答えなし |  |
-| — | —（49問の外） | 360 | 12654 | hard | [Patches](https://yzujudge.com/problems/360) | 1回（最後 2013-12-17） | 答えなし |  |
+| — | —（49問の外） | 358 | 10666 | hard | [The Eurocup is Here!](https://yzujudge.com/problems/358) | 1回（最後 2013-12-17） | [追加](../answers/YZU-0358.cpp) | X より「上」と決まるチームは、X を負かした相手、その相手を負かした相手…で、X の2進数の1のビットの数だけいる。だから最高順位は 1 + (1のビット数)。X が負かした（下と決まる）チームは、下の0が続く数を z として 2^z − 1 チームなので、最低順位は 2^N − (2^z − 1)。X = 0 は全勝なので z = N。 |
+| — | —（49問の外） | 359 | 657 | hard | [The Die is Cast](https://yzujudge.com/problems/359) | 1回（最後 2013-12-17） | [追加](../answers/YZU-0359.cpp) | まず '.' 以外のつながったマスを1つのサイコロとして塗る。そのサイコロの中で、つながった X の塊を数えると目の数。全サイコロの目の数を小さい順に並べて出す。 |
+| — | —（49問の外） | 360 | 12654 | hard | [Patches](https://yzujudge.com/problems/360) | 1回（最後 2013-12-17） | [追加](../answers/YZU-0360.cpp) | 円なので、どの穴から当て始めるかを全部試す（その穴を先頭にして、1周分を C を足して直線に並べ直す）。直線では dp[i] = 先頭 i 個の穴を覆う最小の長さで、i 番目から長さ T1・T2 のパッチで届く最後の穴まで一気に進める（届く先は2本の指で求める）。開始 N 通り × O(N)。 |
 | — | —（49問の外） | 361 | 288 | hard | [Arithmetic Operations With Large Integers](https://yzujudge.com/problems/361) | 1回（最後 2013-12-17） | 答えなし |  |
 | — | —（49問の外） | 362 | 264 | easy | [Count on Cantor](https://yzujudge.com/problems/362) | 1回（最後 2013-10-01） | [追加](../answers/YZU-0362.cpp) | n 番目が属する斜めの番号 d を求める（d(d-1)/2 < n <= d(d+1)/2）。d が偶数なら p=k, q=d+1-k、奇数ならその逆（k は斜めの中の位置）。 |
 | — | —（49問の外） | 363 | 10018 | easy | [Reverse and Add](https://yzujudge.com/problems/363) | 1回（最後 2013-10-01） | [既存](../answers/CPE26-081.cpp) |  |
 | — | —（49問の外） | 364 | 612 | medium | [DNA Sorting](https://yzujudge.com/problems/364) | 1回（最後 2013-10-01） | [追加](../answers/YZU-0364.cpp) | 各文字列で s[i] > s[j]（i<j）の組の数を数え、その数で安定ソート（同じ数なら入力順）する。データセットの間に空行。 |
-| — | —（49問の外） | 366 | 11336 | hard | [DRM](https://yzujudge.com/problems/366) | 1回（最後 2013-10-01） | 答えなし |  |
-| — | —（49問の外） | 367 | 10309 | hard | [Turn the Lights Off](https://yzujudge.com/problems/367) | 1回（最後 2013-10-01） | 答えなし |  |
+| — | —（49問の外） | 366 | 11336 | hard | [DRM](https://yzujudge.com/problems/366) | 1回（最後 2013-10-01） | [追加](../answers/YZU-0366.cpp) | まず古い地図の場所がすべて新しい地図にあるか確かめる。次に古い道 u–v ごとに、新しい地図の上で u から幅優先探索し、途中では「古い地図にない場所」だけを通って v に着けるかを調べる。 |
+| — | —（49問の外） | 367 | 10309 | hard | [Turn the Lights Off](https://yzujudge.com/problems/367) | 1回（最後 2013-10-01） | [追加](../answers/YZU-0367.cpp) | 1行目の押し方 2¹⁰ 通りを全部試す。2行目からは「真上の灯りがついていたら、その真下を押す」しかないので押し方が1つに決まる。最後の行が全部消えていれば成功で、押した回数の最小を取る。100回を超えるか、どれも消えなければ -1。 |
 
 ## ③ 過去のCPEに一度も出ていない問題（1問）
 
